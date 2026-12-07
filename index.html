@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Fuji Studio">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--iv:#F5F1E8;--be:#DAD1C3;--sa:#B4C1AF;--bl:#A5B6C7;--ro:#C7A49C;--an:#292C2B;--dk:#1c1e1d;--mu:#6d6a63;--nav:64px;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
@@ -112,6 +113,14 @@ input[type=range]{width:100%;accent-color:var(--sa);height:34px;margin:0}
 .sub{font-size:14px;color:var(--mu);margin:-6px 0 12px}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 14px);transform:translateX(-50%);background:var(--an);color:var(--iv);padding:9px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
+.gate{position:fixed;inset:0;z-index:50;background:var(--iv);display:grid;place-items:center;padding:24px}
+.gate[hidden]{display:none}
+.gate form{width:min(340px,100%);display:grid;gap:12px;justify-items:center}
+.gate img{width:88px;height:88px;border-radius:22px}
+.gate h2{margin:4px 0 8px;font-size:24px;font-weight:700}
+.gate input{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:14px;border:1px solid var(--be);background:#fff;color:var(--an);-webkit-user-select:text;user-select:text}
+.gate p{min-height:18px;margin:0;font-size:14px;color:#a0564a}
+.gate button{width:100%;background:var(--an);color:var(--iv);font-weight:500;padding:14px;border-radius:14px}
 </style>
 </head>
 <body class="dark">
@@ -150,6 +159,14 @@ input[type=range]{width:100%;accent-color:var(--sa);height:34px;margin:0}
 <nav id="nav"></nav>
 <div id="veil"></div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
+<div class="gate" id="gate" hidden><form id="gform" novalidate>
+  <img src="icon-180.png" alt="">
+  <h2>Fuji Studio</h2>
+  <input type="email" name="email" autocomplete="username" placeholder="Adresse e-mail" autocapitalize="none" autocorrect="off">
+  <input type="password" name="password" autocomplete="current-password" placeholder="Code d’accès">
+  <p id="gmsg" role="alert"></p>
+  <button type="submit">Se connecter</button>
+</form></div>
 <div id="toast"></div>
 
 <script>
@@ -404,28 +421,59 @@ function go(id){
 /* ---------- toast ---------- */
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 
-/* ---------- sauvegarde : appareil + Supabase (la plus récente gagne) ---------- */
-const SB='https://uzfilxshbdnlrsgrobbx.supabase.co/rest/v1/fuji_etat',KEY='sb_publishable_2j9-T4FLJpVhLLzXUq5bEQ_3ABX1VNt';
-const HD={apikey:KEY,'Content-Type':'application/json'};
+/* ---------- sauvegarde : appareil + Supabase, réservée au compte connecté (la plus récente gagne) ---------- */
+const SB_URL='https://uzfilxshbdnlrsgrobbx.supabase.co',SB_KEY='sb_publishable_2j9-T4FLJpVhLLzXUq5bEQ_3ABX1VNt';
 let D={favs:[],t:0};
 try{const s=JSON.parse(localStorage.getItem('fs-data')||'null');if(s&&Array.isArray(s.favs))D=s}catch(x){}
-let pend=false,timer;
+let sb=null,uid=null,pend=false,timer;
+const authed=()=>{try{return localStorage.getItem('fs-ok')==='1'}catch(x){return false}};
+const setAuthed=v=>{try{v?localStorage.setItem('fs-ok','1'):localStorage.removeItem('fs-ok')}catch(x){}};
 function save(){D.t=Date.now();try{localStorage.setItem('fs-data',JSON.stringify(D))}catch(x){}pend=true;clearTimeout(timer);timer=setTimeout(push,800);if($('fav').classList.contains('on'))drawFav()}
 async function push(){
- try{const r=await fetch(SB+'?id=eq.alina',{method:'PATCH',headers:HD,body:JSON.stringify({data:D,updated_at:new Date(D.t).toISOString()})});if(r.ok)pend=false}catch(x){}
+ if(!sb||!uid)return;
+ try{const r=await sb.from('fuji_etat').upsert({user_id:uid,data:D,updated_at:new Date(D.t||Date.now()).toISOString()});if(!r.error)pend=false}catch(x){}
 }
 async function pull(){
- try{const r=await fetch(SB+'?id=eq.alina&select=data',{headers:HD,cache:'no-store'});if(!r.ok)return;const j=await r.json();const rd=j[0]&&j[0].data;
+ if(!sb||!uid)return;
+ try{const r=await sb.from('fuji_etat').select('data').eq('user_id',uid).maybeSingle();if(r.error)return;const rd=r.data&&r.data.data;
   if(pend)return push();
   if(rd&&Array.isArray(rd.favs)&&(rd.t||0)>(D.t||0)){D=rd;try{localStorage.setItem('fs-data',JSON.stringify(D))}catch(x){}if($('fav').classList.contains('on'))drawFav();upd()}
-  else if((D.t||0)>((rd&&rd.t)||0))push();
+  else if((D.t||0)>((rd&&rd.t)||0)||!rd)push();
  }catch(x){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull();checkVer()}else if(pend)push()});
 window.addEventListener('online',pull);
 
+/* écran de connexion : la première fois seulement */
+const gate=$('gate'),gf=$('gform'),gmsg=$('gmsg');
+const showGate=()=>{gate.hidden=false};
+const hideGate=()=>{gate.hidden=true};
+function connect(ses){uid=ses.user.id;setAuthed(true);hideGate();pull()}
+function boot(){
+ const lib=window.supabase;
+ if(!lib||!lib.createClient){if(!authed())showGate();return}
+ sb=lib.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'fs-auth'}});
+ sb.auth.getSession().then(r=>{const ses=r&&r.data&&r.data.session;if(ses)connect(ses);else if(authed()&&!navigator.onLine)hideGate();else{setAuthed(false);showGate()}},()=>{authed()?hideGate():showGate()});
+ sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_OUT'){uid=null;setAuthed(false);showGate()}else if(ses&&!uid)connect(ses)});
+}
+gf.addEventListener('submit',async ev=>{
+ ev.preventDefault();const e=gf.email.value.trim(),p=gf.password.value;
+ if(!e||!p){gmsg.textContent='E-mail et code nécessaires.';return}
+ if(!sb){gmsg.textContent='Connexion impossible pour l’instant.';return}
+ gmsg.textContent='…';
+ let r=await sb.auth.signInWithPassword({email:e,password:p});
+ if(r.error&&/invalid/i.test(r.error.message)){
+  /* première connexion sur Fuji Studio : le compte est créé avec ces identifiants (un seul compte possible) */
+  const u=await sb.auth.signUp({email:e,password:p});
+  if(!u.error)r=await sb.auth.signInWithPassword({email:e,password:p});
+ }
+ if(r.error){gmsg.textContent=/invalid/i.test(r.error.message)?'E-mail ou code incorrect.':'Connexion impossible : '+r.error.message;return}
+ gmsg.textContent='';
+});
+if(window.supabase)boot();else window.addEventListener('load',boot);
+
 /* ---------- mise à jour de l'app ---------- */
-const VER='1';
+const VER='2';
 async function checkVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v!==VER){const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()}}catch(x){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
