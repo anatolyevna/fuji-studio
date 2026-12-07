@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Fuji Studio</title>
+<meta name="theme-color" content="#1c1e1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fuji Studio">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#F5F1E8;--be:#DAD1C3;--sa:#B4C1AF;--bl:#A5B6C7;--ro:#C7A49C;--an:#292C2B;--dk:#1c1e1d;--mu:#6d6a63;--nav:64px;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:var(--iv);color:var(--an);font:16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sa);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pg{position:fixed;inset:0 0 calc(var(--nav) + var(--sb)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 14px) 16px 24px;display:none}
+.pg.on{display:block}
+.in{max-width:760px;margin:0 auto}
+h1{font-size:28px;line-height:1.1;font-weight:700;margin:4px 0 16px}
+
+/* barre du bas */
+#nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);display:flex;background:var(--iv);border-top:1px solid var(--be);z-index:20}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mu)}
+#nav svg{width:24px;height:24px}
+#nav button.on{color:var(--an);font-weight:700}
+#nav button.on .pill{background:var(--sa)}
+.pill{width:52px;height:30px;border-radius:15px;display:grid;place-items:center}
+body.dark #nav{background:var(--dk);border-color:#2c2f2e}
+body.dark #nav button{color:#8f8a81}
+body.dark #nav button.on{color:var(--iv)}
+body.dark #nav button.on .pill{background:#3a3e3c}
+
+/* simulateur */
+#sim{background:var(--dk);color:#eae6dd}
+#sim.on{display:flex;flex-direction:column}#sim .sgrid{width:100%}
+.sgrid{max-width:1100px;margin:0 auto;display:grid;gap:14px;min-height:100%;align-content:center}
+@media (min-width:880px) and (orientation:landscape){.sgrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.sgrid .view{position:sticky;top:0}}
+.seg{display:flex;background:#2c2f2e;border-radius:12px;padding:3px}
+.seg button{flex:1;padding:9px 8px;border-radius:9px;font-size:13px;color:#b9b4aa;min-height:38px;text-align:center}
+.seg button.on{background:var(--iv);color:var(--an);font-weight:500}
+.view{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;transform-origin:50% 55%;transition:transform .35s ease}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.warn{position:absolute;right:10px;top:10px;font-size:12px;background:var(--ro);color:var(--an);padding:3px 9px;border-radius:8px;display:none}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.read>div{background:#262928;border-radius:12px;padding:8px 4px}
+.read small{display:block;font-size:11px;color:#9a958c}
+.read b{font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+.read .auto b{color:var(--sa)}
+.step2{display:flex;align-items:center;justify-content:center;gap:6px}
+.step2 button{width:30px;height:30px;border-radius:9px;background:#343837;font-size:18px;line-height:1;display:none}
+.real .step2 button{display:inline-block}
+.ring{margin-top:4px;overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:4px;padding:6px 45%;background:linear-gradient(#2a2d2c,#202322);border-radius:14px;scrollbar-width:none}
+.ring::-webkit-scrollbar{display:none}
+.ring button{flex:none;scroll-snap-align:center;width:46px;height:44px;display:grid;place-items:center;font-size:14px;color:#8f8a81;border-radius:10px;font-variant-numeric:tabular-nums}
+.ring button.on{color:var(--an);background:var(--iv);font-weight:700}
+.lbl{display:flex;justify-content:space-between;font-size:13px;color:#a8a399}
+input[type=range]{width:100%;accent-color:var(--sa);height:34px;margin:0}
+.hint{font-size:13px;color:#c9c4ba;min-height:38px}
+.acts{display:flex;gap:10px}
+.cta{flex:1;background:var(--ro);color:var(--an);font-weight:500;font-size:15px;padding:13px 16px;border-radius:14px;text-align:center}
+.heart{width:50px;border-radius:14px;background:#2c2f2e;display:grid;place-items:center}
+.heart svg{width:24px;height:24px}
+.col{display:grid;gap:12px}
+
+/* listes claires */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid #ece6da;border-radius:18px;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.tile svg{width:28px;height:28px}
+.tile b{font-weight:500;font-size:15px;line-height:1.2}
+.card{background:#fff;border:1px solid #ece6da;border-radius:18px;padding:14px;margin-bottom:14px}
+.calc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.calc button{padding:8px 12px;border-radius:10px;background:var(--iv);font-size:14px;font-variant-numeric:tabular-nums}
+.calc button.on{background:var(--an);color:var(--iv)}
+.big{font-size:26px;font-weight:700}
+.fav{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ece6da;border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.fav>button:first-child{flex:1;text-align:left;display:flex;align-items:center;gap:12px;min-height:44px}
+.fav .ico{flex:none}
+.fav small{display:block;color:var(--mu);font-size:13px}
+.del{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.del svg{width:20px;height:20px}
+.empty{color:var(--mu);text-align:center;padding:40px 10px}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--sa);display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+
+/* fiche (feuille du bas) */
+#veil{position:fixed;inset:0;background:rgba(20,22,21,.45);z-index:30;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;background:var(--iv);border-radius:26px 26px 0 0;z-index:31;padding:10px 18px calc(24px + var(--sb));transform:translateY(105%);transition:transform .3s ease;max-width:640px;margin:0 auto}
+#sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--be);margin:0 auto 10px}
+.sh-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sh-top h2{flex:1;font-size:22px;margin:0;font-weight:700;line-height:1.15}
+.sh-top button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#fff}
+.sh-top svg{width:22px;height:22px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:#fff;border:1px solid #ece6da;border-radius:18px;padding:14px;margin-bottom:12px}
+.kv span{color:var(--mu);font-size:14px}
+.kv b{font-weight:500;font-size:15px}
+.stp{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid #ece6da;border-radius:18px;padding:12px;margin-bottom:8px}
+.stp b{font-weight:500;display:block}
+.stp span{font-size:14px;color:var(--mu)}
+.stp em{font-style:normal;font-weight:700;color:var(--an)}
+.att{background:#efe3df;border-radius:16px;padding:12px 14px;font-size:14px;margin:12px 0}
+.att p{margin:0 0 4px}.att p:last-child{margin:0}
+.lite{display:block;width:100%;background:var(--an);color:var(--iv);font-weight:500;padding:13px;border-radius:14px;margin-top:6px}
+.sub{font-size:14px;color:var(--mu);margin:-6px 0 12px}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 14px);transform:translateX(-50%);background:var(--an);color:var(--iv);padding:9px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body class="dark">
+
+<section class="pg on" id="sim">
+  <div class="sgrid">
+    <div class="view" id="view"><div class="scene" id="scene"></div><div class="warn" id="warn"></div></div>
+    <div class="col">
+      <div class="seg" id="mode"><button class="on" data-m="d">Découverte</button><button data-m="r">Réaliste</button></div>
+      <div class="read" id="read">
+        <div><small>Ouverture</small><b id="rA">f/2</b></div>
+        <div id="cS"><small>Vitesse</small><div class="step2"><button id="sM" aria-label="Vitesse plus lente">−</button><b id="rS"></b><button id="sP" aria-label="Vitesse plus rapide">+</button></div></div>
+        <div><small>ISO</small><b id="rI">125</b></div>
+      </div>
+      <div class="ring" id="ring" aria-label="Bague d'ouverture"></div>
+      <div><div class="lbl"><span>Mise au point</span><span id="fd"></span></div>
+      <input type="range" id="focus" min="0" max="100" value="65" aria-label="Distance de mise au point"></div>
+      <div class="seg" id="lens"><button data-f="18.4">WCL · 28 mm</button><button class="on" data-f="23">Natif · 35 mm</button><button data-f="32.9">TCL · 50 mm</button></div>
+      <div class="hint" id="hint"></div>
+      <div class="acts"><button class="cta" id="go">Reproduire sur mon Fujifilm</button><button class="heart" id="save" aria-label="Enregistrer en favori"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="pho"><div class="in"><h1>Je veux photographier…</h1><div class="tiles" id="phoT"></div></div></section>
+
+<section class="pg" id="vid"><div class="in"><h1>Je veux filmer…</h1>
+  <div class="card"><b>Vitesse selon les images par seconde</b>
+    <div class="calc" id="fps"></div>
+    <div><span class="big" id="fpsR"></span></div>
+  </div>
+  <div class="tiles" id="vidT"></div></div></section>
+
+<section class="pg" id="fav"><div class="in"><h1>Favoris</h1><div id="favL"></div></div></section>
+
+<nav id="nav"></nav>
+<div id="veil"></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="toast"></div>
+
+<script>
+{
+/* ---------- icônes ---------- */
+const I={
+cam:'<path d="M3 8h4l2-2h6l2 2h4v11H3z"/><circle cx="12" cy="13" r="4"/>',
+pho:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/>',
+vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+fav:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+favOn:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z" fill="currentColor"/>',
+ring:'<circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>',
+dial:'<circle cx="12" cy="12" r="7"/><path d="M12 12l3-4"/>',
+iso:'<rect x="4" y="7" width="16" height="10" rx="5"/><path d="M8 12h8"/>',
+ev:'<circle cx="12" cy="12" r="7"/><path d="M9 12h6M12 9v6"/>',
+eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+lens:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
+film:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16"/>',
+drive:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/>',
+nd:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>',
+timer:'<circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+bin:'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>',
+portrait:'<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>',
+self:'<circle cx="10" cy="9" r="3"/><path d="M4 20c1-3.5 3.5-5 6-5s5 1.5 6 5M18 4v6M15 7h6"/>',
+land:'<path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="17" cy="7" r="2"/>',
+snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+sun:'<path d="M3 17h18M7 17a5 5 0 0110 0M12 7V5M5 10l-1.5-1.5M19 10l1.5-1.5"/>',
+night:'<path d="M18 15A7 7 0 019 6a7 7 0 109 9z"/>',
+street:'<path d="M4 20V8l5-3v15M9 20V10h6v10M15 20V6l5 2v12"/>',
+arch:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
+food:'<path d="M4 13h16a8 8 0 01-16 0zM8 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/>',
+animal:'<circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/>',
+move:'<path d="M4 12h9M4 8h6M4 16h6"/><circle cx="17" cy="12" r="3"/>',
+water:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
+back:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><path d="M8 20c1-2 2.5-3 4-3s3 1 4 3"/>',
+indoor:'<path d="M4 20V10l8-6 8 6v10z"/><path d="M12 11v3"/><circle cx="12" cy="16" r="1"/>',
+cine:'<rect x="3" y="8" width="18" height="12" rx="1"/><path d="M3 8l3-4 4 4M10 8l3-4 4 4"/>',
+slow:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+walk:'<circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6-3-3 2-5 3 3h3M12 15l3 6"/>'};
+const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${I[k]}</svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- données des fiches (points de départ, à adapter sur place) ---------- */
+const PHO=[
+{id:'portrait',nom:'Portrait',ic:'portrait',r:{Mode:'A',Ouverture:'f/2 – f/2.8',Vitesse:'Auto',ISO:'Auto',Optique:'TCL · 50 mm ou natif',"Mise au point":'AF-S, visage et yeux',Film:'ASTIA ou PRO Neg. Std'},
+ att:['Recule d\'un pas plutôt que de cadrer trop serré au 28 mm : les visages se déforment de près.','Mets la mise au point sur l\'œil le plus proche.'],sim:{a:1,fd:1.6,f:32.9}},
+{id:'selfie',nom:'Autoportrait',ic:'self',r:{Mode:'A',Ouverture:'f/4',Vitesse:'Auto',ISO:'Auto',Optique:'Natif · 35 mm',"Mise au point":'AF-S, visage',Film:'Classic Neg.',Retardateur:'10 s, sur trépied'},
+ att:['f/4 laisse une marge si tu bouges un peu entre la visée et la photo.','Pose un repère (sac, caillou) là où tu vas te placer pour faire la mise au point dessus.'],sim:{a:6,fd:2.5,f:23}},
+{id:'paysage',nom:'Paysage',ic:'land',r:{Mode:'A',Ouverture:'f/8',Vitesse:'Auto',ISO:'125',Optique:'WCL · 28 mm ou natif',"Mise au point":'AF-S, sur un élément à environ 1/3 de la scène',Film:'Velvia ou PROVIA'},
+ att:['Garde l\'horizon droit (niveau électronique dans l\'affichage).','Un premier plan (rocher, branche) donne de la profondeur.'],sim:{a:12,fd:5,f:18.4}},
+{id:'neige',nom:'Neige et montagne',ic:'snow',r:{Mode:'A',Ouverture:'f/8',Vitesse:'Auto',ISO:'125',Correction:'+2/3 à +1 IL',Optique:'WCL · 28 mm ou natif',Film:'PROVIA ou Classic Chrome'},
+ att:['Sans correction, la neige ressort grise : l\'appareil la rend « moyenne ».','Vérifie l\'histogramme : il doit toucher la droite sans s\'y écraser.'],sim:{a:12,fd:6,f:18.4}},
+{id:'sunset',nom:'Coucher de soleil',ic:'sun',r:{Mode:'A',Ouverture:'f/5.6 – f/8',Vitesse:'Auto',ISO:'125',Correction:'−1/3 à −1 IL',"Balance des blancs":'Lumière du jour (pas Auto)',Film:'Velvia ou Classic Chrome'},
+ att:['La balance Auto « corrige » le orange : en Lumière du jour, il reste chaud.','Ne vise pas le soleil longtemps dans le viseur optique.'],sim:{a:9,fd:8,f:23}},
+{id:'nuit',nom:'Ville de nuit',ic:'night',r:{Mode:'A',Ouverture:'f/2',Vitesse:'Auto, minimum 1/30',ISO:'Auto, maximum 6400',Optique:'Natif · 35 mm',Film:'Classic Chrome ou ETERNA'},
+ att:['La stabilisation aide pour l\'appareil, pas pour les gens qui bougent.','Cale-toi contre un mur ou pose l\'appareil pour descendre plus lent.'],sim:{a:0,fd:4,f:23}},
+{id:'rue',nom:'Rue',ic:'street',r:{Mode:'S',Ouverture:'Auto',Vitesse:'1/250',ISO:'Auto',Optique:'Natif · 35 mm',"Mise au point":'Manuelle, réglée vers 3 m',Film:'Classic Chrome ou ACROS'},
+ att:['Avec la mise au point fixée à 3 m et une ouverture de f/5.6 à f/8, tout ce qui est entre 2 et 5 m environ reste net.','Pense au mode silencieux dans les lieux calmes.'],sim:{a:9,fd:3,f:23}},
+{id:'archi',nom:'Architecture',ic:'arch',r:{Mode:'A',Ouverture:'f/8',Vitesse:'Auto',ISO:'125',Optique:'WCL · 28 mm',"Mise au point":'AF-S',Film:'PROVIA ou ACROS'},
+ att:['Tiens l\'appareil bien droit : si tu l\'inclines vers le haut, les murs penchent.','Recule plutôt que de lever l\'appareil.'],sim:{a:12,fd:10,f:18.4}},
+{id:'food',nom:'Nourriture',ic:'food',r:{Mode:'A',Ouverture:'f/2.8 – f/4',Vitesse:'Auto',ISO:'Auto',Optique:'Natif · 35 mm',"Mise au point":'AF-S, petite zone, dès 10 cm',Film:'Classic Neg. ou PRO Neg. Hi'},
+ att:['Très près, f/2 manque un peu de netteté sur cet objectif : ferme à f/2.8 ou f/4.','Lumière d\'une fenêtre sur le côté plutôt que le plafonnier.'],sim:{a:3,fd:0.4,f:23}},
+{id:'animal',nom:'Animal',ic:'animal',r:{Mode:'S',Ouverture:'Auto',Vitesse:'1/500',ISO:'Auto',"Mise au point":'AF-C, détection des animaux',Optique:'Natif ou TCL · 50 mm',Film:'PROVIA'},
+ att:['Mets-toi à la hauteur de ses yeux.','Rafale pour attraper le bon moment.'],sim:{a:3,fd:2,f:32.9}},
+{id:'mouv',nom:'Figer un mouvement',ic:'move',r:{Mode:'S',Ouverture:'Auto',Vitesse:'1/1000',ISO:'Auto',"Mise au point":'AF-C, suivi',Prise:'Rafale',Film:'PROVIA'},
+ att:['Plus le sujet est rapide ou proche, plus il faut une vitesse rapide.','En faible lumière, l\'ISO monte vite : accepte un peu de bruit.'],sim:{a:3,fd:3,f:23}},
+{id:'eau',nom:'Eau en pose longue',ic:'water',r:{Mode:'M',Ouverture:'f/11',Vitesse:'1 à 2 s',ISO:'125',"Filtre ND":'Activé (−4 IL)',Retardateur:'2 s, sur trépied',Film:'PROVIA'},
+ att:['De jour, sans le filtre ND, la photo sera blanche.','Le retardateur évite le flou dû à l\'appui sur le déclencheur.'],sim:{a:15,fd:6,f:23}},
+{id:'contre',nom:'Contre-jour',ic:'back',r:{Mode:'A',Ouverture:'f/2.8 – f/4',Vitesse:'Auto',ISO:'Auto',Correction:'+1 à +2 IL (visage) ou −1 IL (silhouette)',Mesure:'Spot',Film:'Classic Neg.'},
+ att:['Choisis d\'abord : visage lisible ou silhouette noire ?','Le flash intégré peut déboucher le visage.'],sim:{a:4,fd:2,f:23}},
+{id:'interieur',nom:'Intérieur sombre',ic:'indoor',r:{Mode:'A',Ouverture:'f/2',Vitesse:'Auto, minimum 1/60',ISO:'Auto, maximum 6400',Optique:'Natif · 35 mm',Film:'Classic Neg. ou ETERNA'},
+ att:['Rapproche-toi d\'une fenêtre ou d\'une lampe.','Au-delà de 6400, le bruit devient bien visible.'],sim:{a:0,fd:2,f:23}}];
+
+const VID=[
+{id:'cine',nom:'Rendu cinéma',ic:'cine',r:{Format:'4K · 24p (23.98p)',Vitesse:'1/50',Ouverture:'f/2 – f/4',ISO:'Auto',"Filtre ND":'Activé en plein jour',"Mise au point":'AF-C, visage',Film:'ETERNA'},
+ att:['La vitesse au double des images par seconde donne un flou de mouvement naturel.','Au soleil, à 1/50 l\'image surexpose : active le filtre ND et ferme l\'ouverture.']},
+{id:'marche',nom:'Personne qui marche',ic:'walk',r:{Format:'4K · 30p (29.97p)',Vitesse:'1/60',Ouverture:'f/4',ISO:'Auto',"Mise au point":'AF-C, suivi',Stabilisation:'Activée',Film:'Classic Neg.'},
+ att:['Avance en pliant les genoux pour amortir les pas.','Garde la même distance avec la personne.']},
+{id:'ralenti',nom:'Ralenti',ic:'slow',r:{Format:'Full HD · haute vitesse 120p (ralenti ×4 à 30p)',Vitesse:'1/250',Ouverture:'f/2.8',ISO:'Auto',"Mise au point":'Réglée avant, sujet prévisible',Film:'PROVIA'},
+ att:['Il faut beaucoup de lumière : chaque image est très courte.','L\'image est recadrée dans ce mode.']},
+{id:'nuitv',nom:'Faible lumière',ic:'night',r:{Format:'4K · 24p',Vitesse:'1/50',Ouverture:'f/2',ISO:'Auto, maximum 6400',Stabilisation:'Activée',Film:'Classic Chrome'},
+ att:['Ne descends pas plus lent que la cadence choisie : l\'appareil ne le permet pas toujours.','Un éclairage de vitrine ou de rue suffit souvent.']},
+{id:'panov',nom:'Paysage en mouvement',ic:'land',r:{Format:'4K · 24p',Vitesse:'1/50',Ouverture:'f/8',ISO:'125',"Filtre ND":'Activé si soleil',Optique:'WCL · 28 mm',Film:'Velvia'},
+ att:['Tourne très lentement : environ 5 à 10 secondes pour un demi-tour.','Commence et termine le mouvement par une seconde immobile.']}];
+
+/* ---------- scène dessinée (une couche par distance, en mètres) ---------- */
+const W=1200,H=800;
+const LAYERS=[{d:1e5,draw:sky},{d:3000,draw:mount},{d:28,draw:temple},{d:10,draw:trees},{d:4.5,draw:lantern},{d:2,draw:person},{d:0.7,draw:grass}];
+const scene=$('scene');
+LAYERS.forEach(L=>{const c=document.createElement('canvas');c.width=W;c.height=H;L.draw(c.getContext('2d'));L.el=c;scene.appendChild(c)});
+function sky(g){let s=g.createLinearGradient(0,0,0,H);s.addColorStop(0,'#c9a9a1');s.addColorStop(.45,'#ecd3b8');s.addColorStop(.6,'#f2e2cc');g.fillStyle=s;g.fillRect(0,0,W,H);
+ let gr=g.createLinearGradient(0,H*.6,0,H);gr.addColorStop(0,'#a7b39f');gr.addColorStop(1,'#6f7d68');g.fillStyle=gr;g.fillRect(0,H*.6,W,H*.4);
+ g.fillStyle='rgba(255,240,215,.9)';g.beginPath();g.arc(W*.78,H*.36,34,0,7);g.fill()}
+function mount(g){g.fillStyle='#9aa3b3';g.beginPath();g.moveTo(0,H*.6);g.lineTo(W*.22,H*.5);g.lineTo(W*.5,H*.24);g.quadraticCurveTo(W*.53,H*.22,W*.56,H*.25);g.lineTo(W*.86,H*.52);g.lineTo(W,H*.56);g.lineTo(W,H*.62);g.lineTo(0,H*.62);g.fill();
+ g.fillStyle='#f4efe6';g.beginPath();g.moveTo(W*.44,H*.3);g.lineTo(W*.5,H*.24);g.quadraticCurveTo(W*.53,H*.22,W*.56,H*.25);g.lineTo(W*.62,H*.31);g.lineTo(W*.58,H*.3);g.lineTo(W*.55,H*.33);g.lineTo(W*.51,H*.3);g.lineTo(W*.48,H*.33);g.fill()}
+function temple(g){const x=W*.66,y=H*.6;g.fillStyle='#5b4a46';g.fillRect(x,y-60,90,60);g.fillStyle='#3e3634';g.beginPath();g.moveTo(x-22,y-58);g.quadraticCurveTo(x+45,y-80,x+112,y-58);g.lineTo(x+92,y-72);g.lineTo(x-2,y-72);g.fill();
+ g.fillRect(x+10,y-110,70,30);g.beginPath();g.moveTo(x-6,y-108);g.quadraticCurveTo(x+45,y-128,x+96,y-108);g.lineTo(x+78,y-122);g.lineTo(x+12,y-122);g.fill()}
+function trees(g){g.fillStyle='#55654f';[[.05,250],[.14,300],[.88,280],[.97,240]].forEach(([p,h])=>{const x=W*p,y=H*.66;g.fillRect(x-6,y-h*.4,12,h*.4);g.beginPath();g.ellipse(x,y-h*.55,h*.28,h*.32,0,0,7);g.fill()})}
+function lantern(g){const x=W*.2,y=H*.82;g.fillStyle='#7d7469';g.fillRect(x-14,y-190,28,190);g.fillRect(x-46,y-12,92,14);g.fillStyle='#8e857a';g.fillRect(x-40,y-260,80,62);g.fillStyle='#f3d9a4';g.fillRect(x-24,y-248,48,36);
+ g.fillStyle='#6c645a';g.beginPath();g.moveTo(x-70,y-258);g.lineTo(x,y-310);g.lineTo(x+70,y-258);g.fill()}
+function person(g){const x=W*.52,y=H*.97;g.fillStyle='#b98f86';g.beginPath();g.moveTo(x-95,y);g.quadraticCurveTo(x-92,y-300,x,y-330);g.quadraticCurveTo(x+92,y-300,x+95,y);g.fill();
+ g.fillStyle='#e3c2ad';g.beginPath();g.ellipse(x,y-400,58,70,0,0,7);g.fill();g.fillStyle='#2f2826';g.beginPath();g.ellipse(x,y-425,64,58,0,Math.PI,0);g.lineTo(x+64,y-360);g.quadraticCurveTo(x+50,y-410,x,y-420);g.quadraticCurveTo(x-50,y-410,x-64,y-360);g.fill();
+ g.fillStyle='#e7e1d6';g.fillRect(x-40,y-332,80,14)}
+function grass(g){for(let i=0;i<70;i++){const x=(i*97)%W,h=60+((i*53)%90);g.strokeStyle=i%3?'#4f5d48':'#65745d';g.lineWidth=5;g.beginPath();g.moveTo(x,H+5);g.quadraticCurveTo(x+12,H-h*.6,x+(i%2?28:-20),H-h);g.stroke()}
+ [[.08,.88],[.3,.92],[.86,.86],[.95,.93]].forEach(([p,q])=>{g.fillStyle='#e9c9c0';g.beginPath();g.arc(W*p,H*q,14,0,7);g.fill();g.fillStyle='#f3e4b8';g.beginPath();g.arc(W*p,H*q,5,0,7);g.fill()})}
+
+/* ---------- optique et exposition ---------- */
+const AP=[2,2.2,2.5,2.8,3.2,3.6,4,4.5,5,5.6,6.4,7.1,8,9,10,11,13,14,16];
+const SS=[4000,3200,2500,2000,1600,1250,1000,800,640,500,400,320,250,200,160,125,100,80,60,50,40,30,25,20,15,13,10,8];
+const EV=12.3, ISO=125;
+const st={a:0,f:23,fd:2,m:'d',si:12};
+const fdist=v=>+(0.1*Math.pow(100,v/100)).toFixed(2);
+const fpos=d=>Math.round(Math.log(d/0.1)/Math.log(100)*100);
+const near=t=>SS.reduce((p,s)=>Math.abs(Math.log2(1/s/t))<Math.abs(Math.log2(1/p/t))?s:p);
+const lensName=f=>f<20?'WCL · 28 mm':f>30?'TCL · 50 mm':'Natif · 35 mm';
+const dTxt=d=>d<1?Math.round(d*100)+' cm':d.toFixed(1).replace('.',',')+' m';
+const ring=$('ring');
+ring.innerHTML=AP.map((a,i)=>`<button data-i="${i}">${a}</button>`).join('');
+ring.onclick=e=>{const b=e.target.closest('button');if(b){st.a=+b.dataset.i;upd(true)}};
+const focus=$('focus');focus.oninput=()=>{st.fd=fdist(+focus.value);upd()};
+$('lens').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.f=+b.dataset.f;upd()};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;upd()};
+$('sM').onclick=()=>{st.si=Math.min(SS.length-1,st.si+1);upd()};
+$('sP').onclick=()=>{st.si=Math.max(0,st.si-1);upd()};
+let cur={};
+function upd(scroll){
+ const minD=st.f>30?.14:.1; if(st.fd<minD)st.fd=minD;
+ const N=AP[st.a],f=st.f/1000,S1=st.fd,Wv=scene.clientWidth||400;
+ LAYERS.forEach(L=>{const S2=L.d,c=(f/N)*Math.abs(S2-S1)/S2*f/(S1-f);
+  const px=c*1000/23.5*Wv*(18.4/st.f);L.el.style.filter=`blur(${Math.min(px/2,40).toFixed(2)}px)`});
+ scene.style.transform=`scale(${(st.f/18.4).toFixed(3)})`;
+ let sp,off=0;
+ if(st.m==='d'){sp=near(N*N/(Math.pow(2,EV)*ISO/100))}
+ else{sp=SS[st.si];off=Math.log2((1/sp)*ISO/100*Math.pow(2,EV)/(N*N))}
+ scene.style.filter=off?`brightness(${Math.pow(2,off*.55).toFixed(3)})`:'';
+ const w=$('warn');
+ if(Math.abs(off)>.3){w.style.display='block';w.textContent=(off>0?'Surexposé +':'Sous-exposé −')+Math.abs(off).toFixed(1).replace('.',',')+' IL'}else w.style.display='none';
+ $('rA').textContent='f/'+N;$('rS').textContent='1/'+sp;$('rI').textContent=ISO;
+ $('cS').classList.toggle('auto',st.m==='d');$('read').classList.toggle('real',st.m==='r');
+ $('fd').textContent=dTxt(st.fd);focus.value=fpos(st.fd);
+ [...ring.children].forEach((b,i)=>b.classList.toggle('on',i===st.a));
+ [...$('mode').children].forEach(b=>b.classList.toggle('on',b.dataset.m===st.m));
+ [...$('lens').children].forEach(b=>b.classList.toggle('on',+b.dataset.f===st.f));
+ if(scroll){const b=ring.children[st.a],rb=b.getBoundingClientRect(),rr=ring.getBoundingClientRect();ring.scrollTo({left:ring.scrollLeft+rb.left-rr.left-ring.clientWidth/2+rb.width/2,behavior:'smooth'})}
+ const h=N<=2.8?'Zone nette réduite : l\'arrière-plan se détache.':N<=8?'Profondeur de champ intermédiaire.':N<=11?'Zone nette étendue.':'Zone nette très étendue, léger risque de diffraction.';
+ $('hint').textContent=h+(st.m==='d'?' Vitesse ajustée automatiquement pour garder la même luminosité.':' Vitesse fixée par toi : la luminosité change.');
+ cur={m:st.m,N,sp,f:st.f,fd:st.fd,a:st.a,si:st.si};
+ $('save').innerHTML=svg(isSimFav()?'favOn':'fav','#C7A49C');
+}
+const simKey=c=>[c.m,c.a,c.f,Math.round(c.fd*100),c.m==='r'?c.si:''].join('|');
+const isSimFav=()=>D.favs.some(x=>x.type==='sim'&&simKey(x.cfg)===simKey(cur));
+function simSteps(c){
+ const lens=c.f<20?'Visser le WCL-X100 · réglage Convertisseur : WIDE':c.f>30?'Visser le TCL-X100 · réglage Convertisseur : TELE':'Sans convertisseur · réglage Convertisseur : OFF';
+ return [['ring','Bague d\'ouverture','Tourner jusqu\'à <em>f/'+c.N+'</em>'],
+  ['dial','Molette de vitesse',c.m==='d'?'Sur <em>A</em> : l\'appareil choisit (≈ 1/'+c.sp+')':'Sur <em>1/'+c.sp+'</em>'],
+  ['iso','Molette ISO','Soulever et tourner sur <em>'+ISO+'</em>'],
+  ['eye','Mise au point','Sujet à <em>'+dTxt(c.fd)+'</em>'],
+  ['lens','Optique',lens]];
+}
+const stepsHTML=S=>S.map(([k,b,s])=>`<div class="stp"><div class="ico">${svg(k,'#292C2B')}</div><div><b>${b}</b><span>${s}</span></div></div>`).join('');
+$('go').onclick=()=>openSim(cur);
+$('save').onclick=()=>{
+ if(isSimFav()){D.favs=D.favs.filter(x=>!(x.type==='sim'&&simKey(x.cfg)===simKey(cur)));toast('Retiré des favoris')}
+ else{D.favs.unshift({type:'sim',cfg:{...cur},t:Date.now()});toast('Ajouté aux favoris')}
+ save();upd();
+};
+function openSim(c){
+ sheet(`<div class="sh-top"><h2>Sur ton X100VI</h2><button data-x>${svg('x')}</button></div>
+ <div class="sub">Mode ${c.m==='d'?'A (priorité à l\'ouverture)':'M (manuel)'}</div>${stepsHTML(simSteps(c))}`);
+}
+
+/* ---------- fiches ---------- */
+const STEP={Mode:['dial','Mode'],Ouverture:['ring','Bague d\'ouverture'],Vitesse:['dial','Molette de vitesse'],ISO:['iso','Molette ISO'],Correction:['ev','Molette de correction'],Optique:['lens','Optique'],"Mise au point":['eye','Mise au point'],Film:['film','Simulation de film'],"Filtre ND":['nd','Filtre ND'],Retardateur:['timer','Retardateur'],Prise:['drive','Prise de vue'],Format:['vid','Format vidéo'],Stabilisation:['eye','Stabilisation'],Mesure:['eye','Mesure'],"Balance des blancs":['sun','Balance des blancs']};
+function modeTxt(m){return m==='A'?'Molette de vitesse sur <em>A</em>, bague d\'ouverture sur la valeur':m==='S'?'Bague d\'ouverture sur <em>A</em>, molette de vitesse sur la valeur':'Bague et molette sur les valeurs'}
+function howTo(k,v){
+ if(k==='Mode')return modeTxt(v);
+ if(k==='Film')return 'Menu Q › Simulation de film : <em>'+esc(v)+'</em>';
+ if(k==='ISO'&&/^Auto/.test(v))return 'Molette ISO sur <em>A</em>'+(v.includes('max')?' · '+esc(v.replace('Auto, ','')):'');
+ if(k==='Vitesse'&&/^Auto/.test(v))return 'Molette sur <em>A</em>'+(v.includes('min')?' · '+esc(v.replace('Auto, ','')):'');
+ if(k==='Ouverture'&&v==='Auto')return 'Bague sur <em>A</em>';
+ return '<em>'+esc(v)+'</em>';
+}
+function openFiche(F,kind){
+ const fav=D.favs.some(x=>x.type===kind&&x.id===F.id);
+ const steps=Object.entries(F.r).map(([k,v])=>{const s=STEP[k]||['eye',k];return [s[0],s[1],howTo(k,v)]});
+ sheet(`<div class="sh-top"><div class="ico">${svg(F.ic,'#292C2B')}</div><h2>${esc(F.nom)}</h2>
+  <button data-fav="${kind}:${F.id}" aria-label="Favori">${svg(fav?'favOn':'fav','#C7A49C')}</button><button data-x aria-label="Fermer">${svg('x')}</button></div>
+  ${stepsHTML(steps)}
+  <div class="att">${F.att.map(a=>`<p>${esc(a)}</p>`).join('')}</div>
+  ${F.sim?`<button class="lite" data-try="${F.id}">Essayer dans le simulateur</button>`:''}`);
+}
+const tile=(F,kind)=>`<button class="tile" data-open="${kind}:${F.id}">${svg(F.ic,'#292C2B')}<b>${esc(F.nom)}</b></button>`;
+$('phoT').innerHTML=PHO.map(F=>tile(F,'pho')).join('');
+$('vidT').innerHTML=VID.map(F=>tile(F,'vid')).join('');
+const find=(kind,id)=>(kind==='pho'?PHO:VID).find(F=>F.id===id);
+
+/* règle des 180° : vitesse ≈ 1 / (2 × images par seconde) */
+const FPS=[[23.98,'24p',50],[25,'25p',50],[29.97,'30p',60],[50,'50p',100],[59.94,'60p',125],[120,'120p',250],[240,'240p',500]];
+let fpsI=0;
+function drawFps(){$('fps').innerHTML=FPS.map((x,i)=>`<button class="${i===fpsI?'on':''}" data-fps="${i}">${x[1]}</button>`).join('');$('fpsR').textContent='1/'+FPS[fpsI][2]}
+$('fps').onclick=e=>{const b=e.target.closest('button');if(b){fpsI=+b.dataset.fps;drawFps()}};drawFps();
+
+/* ---------- feuille du bas ---------- */
+const sh=$('sheet'),veil=$('veil');
+function sheet(html){sh.innerHTML='<div class="grab"></div>'+html;veil.style.display='block';sh.scrollTop=0;requestAnimationFrame(()=>sh.classList.add('on'))}
+function close(){sh.classList.remove('on');veil.style.display='none'}
+veil.onclick=close;
+sh.onclick=e=>{
+ if(e.target.closest('[data-x]'))return close();
+ const fb=e.target.closest('[data-fav]');
+ if(fb){const [kind,id]=fb.dataset.fav.split(':');const i=D.favs.findIndex(x=>x.type===kind&&x.id===id);
+  if(i>=0){D.favs.splice(i,1);toast('Retiré des favoris')}else{D.favs.unshift({type:kind,id,t:Date.now()});toast('Ajouté aux favoris')}
+  save();fb.innerHTML=svg(i>=0?'fav':'favOn','#C7A49C');return}
+ const tb=e.target.closest('[data-try]');
+ if(tb){const F=find('pho',tb.dataset.try);Object.assign(st,{a:F.sim.a,fd:F.sim.fd,f:F.sim.f,m:'d'});close();go('sim');upd(true)}
+};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o&&!sh.contains(o)){const [k,id]=o.dataset.open.split(':');openFiche(find(k,id),k)}});
+
+/* ---------- favoris ---------- */
+function drawFav(){
+ const L=$('favL');
+ if(!D.favs.length){L.innerHTML='<div class="empty">'+svg('fav','#C7A49C').replace('<svg','<svg style="width:40px;height:40px"')+'</div>';return}
+ L.innerHTML=D.favs.map((x,i)=>{
+  let ic,t,s;
+  if(x.type==='sim'){ic='cam';t='f/'+x.cfg.N+' · '+dTxt(x.cfg.fd);s=lensName(x.cfg.f)+' · 1/'+x.cfg.sp+(x.cfg.m==='r'?' · manuel':'')}
+  else{const F=find(x.type,x.id);if(!F)return '';ic=F.ic;t=F.nom;s=x.type==='pho'?'Photo':'Vidéo'}
+  return `<div class="fav"><button data-fo="${i}"><div class="ico">${svg(ic,'#292C2B')}</div><div><b>${esc(t)}</b><small>${esc(s)}</small></div></button>
+  <button class="del" data-fd="${i}" aria-label="Supprimer">${svg('bin','#6d6a63')}</button></div>`}).join('');
+}
+$('favL').onclick=e=>{
+ const d=e.target.closest('[data-fd]');if(d){D.favs.splice(+d.dataset.fd,1);save();drawFav();return}
+ const o=e.target.closest('[data-fo]');if(!o)return;const x=D.favs[+o.dataset.fo];
+ if(x.type==='sim'){Object.assign(st,{a:x.cfg.a,fd:x.cfg.fd,f:x.cfg.f,m:x.cfg.m,si:x.cfg.si??12});go('sim');upd(true)}
+ else openFiche(find(x.type,x.id),x.type);
+};
+
+/* ---------- navigation ---------- */
+const TABS=[['sim','Simulateur','cam'],['pho','Photo','pho'],['vid','Vidéo','vid'],['fav','Favoris','fav']];
+$('nav').innerHTML=TABS.map(([id,n,ic])=>`<button data-tab="${id}"><span class="pill">${svg(ic)}</span>${n}</button>`).join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
+function go(id){
+ TABS.forEach(([t])=>{$(t).classList.toggle('on',t===id)});
+ [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+ document.body.classList.toggle('dark',id==='sim');
+ document.querySelector('meta[name=theme-color]').content=id==='sim'?'#1c1e1d':'#F5F1E8';
+ if(id==='fav')drawFav();
+ if(id==='sim')requestAnimationFrame(()=>upd(true));
+}
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ---------- sauvegarde : appareil + Supabase (la plus récente gagne) ---------- */
+const SB='https://uzfilxshbdnlrsgrobbx.supabase.co/rest/v1/fuji_etat',KEY='sb_publishable_2j9-T4FLJpVhLLzXUq5bEQ_3ABX1VNt';
+const HD={apikey:KEY,'Content-Type':'application/json'};
+let D={favs:[],t:0};
+try{const s=JSON.parse(localStorage.getItem('fs-data')||'null');if(s&&Array.isArray(s.favs))D=s}catch(x){}
+let pend=false,timer;
+function save(){D.t=Date.now();try{localStorage.setItem('fs-data',JSON.stringify(D))}catch(x){}pend=true;clearTimeout(timer);timer=setTimeout(push,800);if($('fav').classList.contains('on'))drawFav()}
+async function push(){
+ try{const r=await fetch(SB+'?id=eq.alina',{method:'PATCH',headers:HD,body:JSON.stringify({data:D,updated_at:new Date(D.t).toISOString()})});if(r.ok)pend=false}catch(x){}
+}
+async function pull(){
+ try{const r=await fetch(SB+'?id=eq.alina&select=data',{headers:HD,cache:'no-store'});if(!r.ok)return;const j=await r.json();const rd=j[0]&&j[0].data;
+  if(pend)return push();
+  if(rd&&Array.isArray(rd.favs)&&(rd.t||0)>(D.t||0)){D=rd;try{localStorage.setItem('fs-data',JSON.stringify(D))}catch(x){}if($('fav').classList.contains('on'))drawFav();upd()}
+  else if((D.t||0)>((rd&&rd.t)||0))push();
+ }catch(x){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull();checkVer()}else if(pend)push()});
+window.addEventListener('online',pull);
+
+/* ---------- mise à jour de l'app ---------- */
+const VER='1';
+async function checkVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v!==VER){const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()}}catch(x){}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- démarrage ---------- */
+const ro=new ResizeObserver(()=>{if($('sim').classList.contains('on'))upd()});ro.observe(scene);
+go('sim');upd(true);pull();
+document.addEventListener('gesturestart',e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
