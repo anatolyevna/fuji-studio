@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#1c1e1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fuji Studio">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--iv:#F5F1E8;--be:#DAD1C3;--sa:#B4C1AF;--bl:#A5B6C7;--ro:#C7A49C;--an:#292C2B;--dk:#1c1e1d;--mu:#6d6a63;--nav:64px;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+:root{--iv:#F5F1E8;--be:#DAD1C3;--sa:#B4C1AF;--bl:#A5B6C7;--ro:#C7A49C;--an:#292C2B;--dk:#1c1e1d;--mu:#6d6a63;--nav:58px;--nb:max(4px, calc(env(safe-area-inset-bottom) - 20px));--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overscroll-behavior:none}
 html,body{background:var(--iv)}html.dark,html.dark body{background:var(--dk)}
@@ -22,13 +22,13 @@ body{color:var(--an);font:16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;o
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--sa);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pg{position:fixed;inset:0 0 calc(var(--nav) + var(--sb)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 14px) 16px 24px;display:none}
+.pg{position:fixed;inset:0 0 calc(var(--nav) + var(--nb)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 14px) 16px 24px;display:none}
 .pg.on{display:block}
 .in{max-width:760px;margin:0 auto}
 h1{font-size:28px;line-height:1.1;font-weight:700;margin:4px 0 16px}
 
 /* barre du bas */
-#nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);display:flex;background:var(--iv);border-top:1px solid var(--be);z-index:20}
+#nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--nb));padding-bottom:var(--nb);display:flex;background:var(--iv);border-top:1px solid var(--be);z-index:20}
 #nav::after{content:'';position:absolute;left:0;right:0;top:100%;height:300px;background:inherit}
 #nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mu)}
 #nav svg{width:24px;height:24px}
@@ -99,6 +99,13 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
 .grid3 button{background:#262928;border-radius:11px;padding:9px 4px;font-size:12.5px;color:#cfcac0;min-height:44px;line-height:1.2}
 .grid3 button.on{background:var(--iv);color:var(--an);font-weight:500}
 .hint{font-size:13px;color:#c9c4ba}
+.i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:10px;border:1px solid #6d6a63;color:#cfcac0;font:italic 600 12px/1 Georgia,serif;vertical-align:middle;margin-left:4px;position:relative}
+.i::before{content:'';position:absolute;inset:-12px}
+.lbl>span{display:inline-flex;align-items:center}
+.mini .i.big{flex:none;width:44px;height:auto;border-radius:11px;background:#2c2f2e;margin:0;font-size:15px}
+.dof{position:relative}.dofi{position:absolute;right:6px;top:6px;z-index:2;background:#232625}
+.evfi{position:absolute;right:6px;bottom:30px;background:rgba(18,19,19,.55);border-color:#8f8a81;z-index:3}
+.zoombtn{bottom:58px!important}
 .mini{display:flex;gap:8px}
 .mini button{flex:1;background:#2c2f2e;border-radius:11px;padding:10px;font-size:13px;color:#eae6dd}
 .acts{display:flex;gap:10px;padding:8px 12px 10px;flex:none;border-top:1px solid #2c2f2e}
@@ -146,7 +153,7 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
 .att p{margin:0 0 4px}.att p:last-child{margin:0}
 .lite{display:block;width:100%;background:var(--an);color:var(--iv);font-weight:500;padding:13px;border-radius:14px;margin-top:6px}
 .sub{font-size:14px;color:var(--mu);margin:-6px 0 12px}
-#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 14px);transform:translateX(-50%);background:var(--an);color:var(--iv);padding:9px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--nb) + 14px);transform:translateX(-50%);background:var(--an);color:var(--iv);padding:9px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
 .gate{position:fixed;inset:0;z-index:50;background:var(--iv);display:grid;place-items:center;padding:24px}
 .gate[hidden]{display:none}
@@ -172,9 +179,9 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
         <div class="fid" id="fid">Simulation physique</div>
         <div class="chips" id="chips"></div>
         <button class="zoombtn" id="zoom" aria-label="Agrandir le sujet"></button>
-        <div class="evf" id="evf"></div>
+        <div class="evf" id="evf"></div><button class="i evfi" data-info="evf" aria-label="Explication de la bande du viseur">i</button>
       </div>
-      <div class="dof">
+      <div class="dof"><button class="i dofi" data-info="dof" aria-label="Explication du schéma">i</button>
         <svg id="dofsvg" aria-label="Zone de netteté selon la distance"></svg>
         <div class="dofr">
           <div>Proche<b id="dN"></b></div><div>Loin<b id="dF"></b></div><div>Zone nette<b id="dT"></b></div><div>Hyperfocale<b id="dH"></b></div>
@@ -187,55 +194,55 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
       </div>
       <div class="panel">
         <div class="grp on" id="gE">
-          <div class="seg" id="kind"><button class="on" data-v="photo">Photo</button><button data-v="video">Vidéo</button></div>
+          <div><div class="lbl"><span>Photo ou vidéo <button class="i" data-info="kind" aria-label="Explication">i</button></span></div><div class="seg" id="kind"><button class="on" data-v="photo">Photo</button><button data-v="video">Vidéo</button></div></div>
           <div id="vidbox" style="display:none;gap:12px">
-            <div><div class="lbl"><span>Format</span><b id="vfmtL"></b></div><div class="seg" id="vfmt"></div></div>
-            <div style="margin-top:12px"><div class="lbl"><span>Images par seconde</span><b id="fpsL"></b></div><div class="seg" id="vfps"></div></div>
+            <div><div class="lbl"><span>Format <button class="i" data-info="vfmt" aria-label="Explication">i</button></span><b id="vfmtL"></b></div><div class="seg" id="vfmt"></div></div>
+            <div style="margin-top:12px"><div class="lbl"><span>Images par seconde <button class="i" data-info="fps" aria-label="Explication">i</button></span><b id="fpsL"></b></div><div class="seg" id="vfps"></div></div>
           </div>
-          <div><div class="lbl"><span>Mode</span><b id="modeL"></b></div>
+          <div><div class="lbl"><span>Mode <button class="i" data-info="mode" aria-label="Explication">i</button></span><b id="modeL"></b></div>
             <div class="seg" id="mode"><button data-v="A">A</button><button data-v="S">S</button><button data-v="M">M</button></div></div>
-          <div><div class="lbl"><span>Ouverture</span><b id="apL"></b></div><div class="ring" id="ringA"></div></div>
-          <div><div class="lbl"><span>Vitesse</span><b id="spL"></b></div><div class="ring" id="ringS"></div></div>
-          <div><div class="lbl"><span>ISO</span><b id="isoL"></b></div>
+          <div><div class="lbl"><span>Ouverture <button class="i" data-info="ap" aria-label="Explication">i</button></span><b id="apL"></b></div><div class="ring" id="ringA"></div></div>
+          <div><div class="lbl"><span>Vitesse <button class="i" data-info="sp" aria-label="Explication">i</button></span><b id="spL"></b></div><div class="ring" id="ringS"></div></div>
+          <div><div class="lbl"><span>ISO <button class="i" data-info="iso" aria-label="Explication">i</button></span><b id="isoL"></b></div>
             <div class="ring" id="ringI"></div>
-            <div class="tog" style="margin-top:8px"><span>ISO Auto<small>Jusqu'à 6400</small></span><button class="sw" id="isoAuto" aria-label="ISO Auto"></button></div></div>
-          <div id="ecBox"><div class="lbl"><span>Correction d'exposition</span><b id="ecL"></b></div>
+            <div class="tog" style="margin-top:8px"><span>ISO Auto <button class="i" data-info="isoAuto" aria-label="Explication">i</button><small>Jusqu'à 6400</small></span><button class="sw" id="isoAuto" aria-label="ISO Auto"></button></div></div>
+          <div id="ecBox"><div class="lbl"><span>Correction d'exposition <button class="i" data-info="ec" aria-label="Explication">i</button></span><b id="ecL"></b></div>
             <input type="range" id="ec" min="-9" max="9" step="1" value="0" aria-label="Correction d'exposition"></div>
-          <div class="tog"><span>Filtre ND intégré<small>−4 IL de lumière</small></span><button class="sw" id="nd" aria-label="Filtre ND"></button></div>
-          <div id="shutBox"><div class="lbl"><span>Obturateur</span></div>
+          <div class="tog"><span>Filtre ND intégré <button class="i" data-info="nd" aria-label="Explication">i</button><small>−4 IL de lumière</small></span><button class="sw" id="nd" aria-label="Filtre ND"></button></div>
+          <div id="shutBox"><div class="lbl"><span>Obturateur <button class="i" data-info="shut" aria-label="Explication">i</button></span></div>
             <div class="seg" id="shut"><button data-v="M">Mécanique</button><button data-v="E">Électronique</button></div></div>
         </div>
 
         <div class="grp" id="gO">
-          <div><div class="lbl"><span>Configuration optique</span></div>
+          <div><div class="lbl"><span>Configuration optique <button class="i" data-info="lens" aria-label="Explication">i</button></span></div>
             <div class="seg" id="lens"><button data-f="18.4">WCL · 28</button><button data-f="23">Natif · 35</button><button data-f="32.9">TCL · 50</button></div></div>
-          <div><div class="lbl"><span>Distance du sujet</span><b id="sdL"></b></div>
+          <div><div class="lbl"><span>Distance du sujet <button class="i" data-info="sd" aria-label="Explication">i</button></span><b id="sdL"></b></div>
             <input type="range" id="sdist" min="0" max="100" aria-label="Distance du sujet"></div>
-          <div><div class="lbl"><span>Mise au point</span><b id="fdL"></b></div>
+          <div><div class="lbl"><span>Mise au point <button class="i" data-info="fd" aria-label="Explication">i</button></span><b id="fdL"></b></div>
             <input type="range" id="focus" min="0" max="100" aria-label="Distance de mise au point"></div>
-          <div class="mini"><button id="afS">Mise au point sur le sujet</button><button id="afH">Hyperfocale</button></div>
+          <div class="mini"><button id="afS">Mise au point sur le sujet</button><button id="afH">Hyperfocale</button><button class="i big" data-info="hyp" aria-label="Explication hyperfocale">i</button></div>
           <div class="hint" id="hint"></div>
         </div>
 
         <div class="grp" id="gL">
-          <div><div class="lbl"><span>Lumière</span><b id="lpL"></b></div><div class="grid3" id="lp"></div></div>
-          <div><div class="lbl"><span>Intensité</span><b id="liL"></b></div>
+          <div><div class="lbl"><span>Lumière <button class="i" data-info="lp" aria-label="Explication">i</button></span><b id="lpL"></b></div><div class="grid3" id="lp"></div></div>
+          <div><div class="lbl"><span>Intensité <button class="i" data-info="li" aria-label="Explication">i</button></span><b id="liL"></b></div>
             <input type="range" id="li" min="-6" max="6" step="1" value="0" aria-label="Intensité de la lumière"></div>
-          <div><div class="lbl"><span>Le sujet</span></div>
+          <div><div class="lbl"><span>Le sujet <button class="i" data-info="mv" aria-label="Explication">i</button></span></div>
             <div class="seg" id="mv"><button data-v="0">Immobile</button><button data-v="1.4">Marche</button><button data-v="4">Court</button><button data-v="7">Vélo</button></div></div>
-          <div><div class="lbl"><span>Prise en main</span></div>
+          <div><div class="lbl"><span>Prise en main <button class="i" data-info="hold" aria-label="Explication">i</button></span></div>
             <div class="seg" id="hold"><button data-v="hand">Main levée</button><button data-v="tri">Trépied</button></div></div>
-          <div class="tog"><span>Stabilisation (IBIS)</span><button class="sw" id="ibis" aria-label="Stabilisation"></button></div>
+          <div class="tog"><span>Stabilisation (IBIS) <button class="i" data-info="ibis" aria-label="Explication">i</button></span><button class="sw" id="ibis" aria-label="Stabilisation"></button></div>
         </div>
 
         <div class="grp" id="gR">
-          <div><div class="lbl"><span>Simulation de film</span><b id="fsL"></b></div><div class="grid3" id="fs"></div></div>
-          <div><div class="lbl"><span>Balance des blancs</span><b id="wbL"></b></div>
+          <div><div class="lbl"><span>Simulation de film <button class="i" data-info="fs" aria-label="Explication">i</button></span><b id="fsL"></b></div><div class="grid3" id="fs"></div></div>
+          <div><div class="lbl"><span>Balance des blancs <button class="i" data-info="wb" aria-label="Explication">i</button></span><b id="wbL"></b></div>
             <div class="seg" id="wb"><button data-v="auto">Auto</button><button data-v="5500">Soleil</button><button data-v="7500">Ombre</button><button data-v="3000">Incand.</button><button data-v="K">K</button></div>
             <input type="range" id="kel" min="2500" max="10000" step="100" value="5500" aria-label="Température en kelvins" style="margin-top:6px"></div>
-          <div><div class="lbl"><span>Effet grain</span></div>
+          <div><div class="lbl"><span>Effet grain <button class="i" data-info="gr" aria-label="Explication">i</button></span></div>
             <div class="seg" id="gr"><button data-v="0">Off</button><button data-v="1">Faible</button><button data-v="2">Fort</button></div></div>
-          <div><div class="lbl"><span>Taille du grain</span></div>
+          <div><div class="lbl"><span>Taille du grain <button class="i" data-info="grs" aria-label="Explication">i</button></span></div>
             <div class="seg" id="grs"><button data-v="s">Petit</button><button data-v="l">Grand</button></div></div>
         </div>
       </div>
@@ -674,6 +681,37 @@ let fpsI=0;
 function drawFps(){$('fps').innerHTML=FPS.map((x,i)=>`<button class="${i===fpsI?'on':''}" data-fps="${i}">${x[1]}</button>`).join('');$('fpsR').textContent='1/'+FPS[fpsI][2]}
 $('fps').onclick=e=>{const b=e.target.closest('button');if(b){fpsI=+b.dataset.fps;drawFps()}};drawFps();
 
+/* ---------- explications (bouton i) ---------- */
+const INFO={
+kind:['Photo ou vidéo','Choisis si tu prépares une photo ou une vidéo. En vidéo, la vitesse ne peut pas être plus lente que la cadence d\'images, et de nouveaux réglages apparaissent : format et images par seconde.','Sur ton X100VI : le passage en vidéo se fait par le bouton DRIVE.'],
+vfmt:['Format vidéo','La taille de l\'image filmée. 6.2K donne le plus de détails mais seulement jusqu\'à 30 images par seconde. 4K est le meilleur compromis. Full HD prend moins de place. La haute vitesse sert aux ralentis.','Certains formats recadrent l\'image (×1,23 en 6.2K et en haute vitesse, ×1,14 en 4K à 50 ou 60 images par seconde) : le cadre devient un peu plus serré, comme le montre l\'aperçu.'],
+fps:['Images par seconde','Le nombre d\'images filmées chaque seconde. 24 donne un rendu cinéma, 30 un rendu vidéo classique, 50 ou 60 un mouvement très fluide. 120 et 240 servent aux ralentis : relues à 30 images par seconde, elles ralentissent l\'action 4 ou 8 fois.','Pour un flou de mouvement naturel, la vitesse idéale est environ le double du nombre d\'images (24 → 1/50) : c\'est la règle des 180°.'],
+mode:['Mode','Qui décide de quoi. A : tu choisis l\'ouverture, l\'appareil choisit la vitesse. S : tu choisis la vitesse, l\'appareil choisit l\'ouverture. M : tu choisis tout, et l\'échelle d\'exposition te dit si c\'est trop clair ou trop sombre.','Sur ton X100VI, le mode dépend des positions : bague d\'ouverture sur une valeur + molette de vitesse sur A = mode A ; bague sur A + molette sur une valeur = mode S ; les deux sur une valeur = M ; les deux sur A = P (tout automatique).'],
+ap:['Ouverture','La taille du trou qui laisse entrer la lumière. Un petit chiffre (f/2) = grand trou : beaucoup de lumière et un arrière-plan flou. Un grand chiffre (f/16) = petit trou : moins de lumière et une grande zone nette.','Au-delà de f/11, l\'image peut perdre un peu de piqué (diffraction). Sur ton X100VI : la bague autour de l\'objectif, de f/2 à f/16 par tiers.'],
+sp:['Vitesse','Le temps pendant lequel la lumière entre. Rapide (1/1000) : tout est figé. Lente (1/15 ou plus) : ce qui bouge devient flou, et tes mains peuvent faire trembler l\'image.','Chaque cran plus lent fait entrer plus de lumière. Sur ton X100VI : la molette sur le dessus ; la position A laisse l\'appareil choisir.'],
+iso:['ISO','La sensibilité : l\'appareil amplifie le signal pour éclaircir l\'image. Ça ne fait pas entrer plus de lumière, ça amplifie ce qui est là. Plus l\'ISO monte, plus le bruit (petits grains colorés) apparaît.','Normal : 125 à 12 800. Les valeurs avec * sont étendues (64 à 100 et 25 600 à 51 200) : un peu moins de qualité. Sur ton X100VI : soulève la bague de la molette de vitesse et tourne.'],
+isoAuto:['ISO Auto','L\'appareil monte l\'ISO seulement quand il manque de lumière, pour garder une vitesse assez rapide. Dans le simulateur, il s\'arrête à 6400.','Sur ton X100VI : molette ISO sur A. Le menu propose trois réglages (AUTO1, AUTO2, AUTO3) où tu choisis l\'ISO maximum et la vitesse la plus lente acceptée.'],
+ec:['Correction d\'exposition','Demande à l\'appareil une image plus claire (+) ou plus sombre (−) que ce qu\'il calcule. Utile pour la neige (+), les couchers de soleil (−) ou les contre-jours.','Elle agit en modes A et S, ou en M avec ISO Auto. Sur ton X100VI : la molette à droite sur le dessus, ±3 IL (±5 avec la position C). En vidéo : ±2.'],
+nd:['Filtre ND intégré','Des lunettes de soleil pour l\'objectif : il retire 4 IL de lumière, soit 16 fois moins. Il permet de garder f/2 en plein soleil, de faire une pose longue de jour (eau soyeuse) ou de filmer à 1/50 en plein jour.','Sur ton X100VI : dans le menu de prise de vue, ou sur un bouton personnalisé.'],
+shut:['Obturateur','Mécanique : de petites lames dans l\'objectif, très silencieuses, jusqu\'à 1/4000. Électronique : sans aucun bruit et beaucoup plus rapide, mais les sujets très rapides peuvent se déformer et des bandes peuvent apparaître sous certaines lampes.','Le simulateur va jusqu\'à 1/32 000 ; ton X100VI peut aller jusqu\'à 1/180 000 en électronique.'],
+lens:['Configuration optique','28 mm (avec le WCL-X100) : on voit plus large, pour les paysages et l\'architecture. 35 mm : l\'objectif seul, proche du regard humain. 50 mm (avec le TCL-X100) : plus serré, pour isoler un sujet ou faire un portrait.','Depuis le même endroit, seul le cadre change, pas la perspective. Sur ton X100VI : visse le convertisseur à la place de la bague avant, puis règle Convertisseur sur WIDE ou TELE (les versions « II » sont reconnues seules).'],
+sd:['Distance du sujet','À quelle distance se trouve la personne. Plus elle est proche, plus elle paraît grande, et plus l\'arrière-plan devient flou à ouverture égale.','C\'est souvent le moyen le plus efficace de flouter un fond : se rapprocher du sujet et éloigner le sujet du fond.'],
+fd:['Mise au point','La distance où l\'image est parfaitement nette. Devant et derrière, la netteté diminue peu à peu. Le schéma montre la zone qui reste nette.','Le bouton « Mise au point sur le sujet » fait comme l\'autofocus. Sur ton X100VI : la mise au point manuelle se règle avec la bague de l\'objectif (sélecteur sur M).'],
+hyp:['Hyperfocale','La distance de mise au point qui donne le plus de netteté jusqu\'à l\'infini : tout est net de la moitié de cette distance jusqu\'au fond. Idéal pour les paysages et la photo de rue.','Elle dépend de l\'ouverture et de la focale : à f/8 au 35 mm, elle est d\'environ 3,3 m.'],
+lp:['Lumière','Le type de lumière de la scène. Chacun a sa quantité de lumière (le plein soleil est environ 1 000 fois plus lumineux qu\'une rue la nuit) et sa couleur, en kelvins : chaude et orangée en dessous de 4000 K, bleutée au-dessus de 6500 K.','Ce réglage ne touche pas l\'appareil : il change la scène, pour voir comment tes réglages s\'y adaptent.'],
+li:['Intensité','Rend la scène plus ou moins lumineuse, par demi-IL. +1 IL = deux fois plus de lumière.','Comme un nuage qui passe ou une lampe qu\'on allume.'],
+mv:['Le sujet','Fait bouger la personne : marche (environ 1,4 m/s), course (4 m/s) ou vélo (7 m/s). Pendant la pose, elle se déplace : avec une vitesse lente, elle laisse une traînée floue.','Pour figer une marche, 1/250 suffit souvent ; pour un vélo proche, vise 1/1000.'],
+hold:['Prise en main','Main levée : tes mains bougent un peu pendant la pose. Si la vitesse est trop lente, toute l\'image devient floue (flou de bougé). Trépied : l\'appareil est immobile, seul ce qui bouge dans la scène devient flou.','Repère simple sans stabilisation : ne pas descendre sous 1/(2 × focale), soit environ 1/60 à 1/100.'],
+ibis:['Stabilisation (IBIS)','Le capteur bouge pour compenser les tremblements de tes mains. Fujifilm annonce jusqu\'à 6 IL ; le simulateur en compte 4 pour rester prudent.','Elle ne fige pas un sujet qui bouge, seulement tes mains. Sur trépied, elle peut être coupée.'],
+fs:['Simulation de film','La « recette » de couleurs de l\'appareil, inspirée des pellicules Fujifilm : PROVIA neutre, Velvia saturée, Classic Chrome douce et documentaire, ACROS noir et blanc, etc.','Elle s\'applique aux JPEG et HEIF (le RAW garde tout). Dans le simulateur, les couleurs sont des approximations : Fujifilm ne publie pas ses formules. Sur ton X100VI : menu Q › Simulation de film.'],
+wb:['Balance des blancs','Elle corrige la couleur de la lumière pour que le blanc reste blanc. Auto : l\'appareil corrige (en gardant un peu d\'ambiance). Si tu choisis une valeur plus froide que la lumière, l\'image devient plus chaude, et inversement.','Astuce : au coucher de soleil, mets Lumière du jour (5500 K) pour garder l\'orange. Sur ton X100VI : menu Q ou bouton dédié selon ta configuration.'],
+gr:['Effet grain','Ajoute un grain proche de celui de la pellicule. Ce n\'est pas du bruit numérique : il est régulier et volontaire.','Sur ton X100VI : Effet grain › Faible ou Fort, puis taille Petit ou Grand.'],
+grs:['Taille du grain','Petit : grain fin et discret. Grand : grain plus visible, rendu plus argentique.','Se combine avec l\'intensité (Faible ou Fort).'],
+dof:['Schéma de netteté','Vue de côté de la scène : l\'appareil à gauche, puis l\'herbe, le sujet, la lanterne, les arbres, le temple. La bande verte est la zone nette, le trait rose la mise au point, le petit trait bleu l\'hyperfocale. Touche ou glisse sur le schéma pour faire la mise au point.','Proche et Loin sont les limites de la zone nette. C\'est une estimation (cercle de confusion de 0,02 mm, pour un tirage normal).'],
+evf:['Bande du viseur','Comme dans ton viseur : le mode, l\'ouverture, la vitesse et l\'ISO. L\'échelle à droite va de −3 à +3 : le repère rose au centre veut dire bien exposé, à droite trop clair, à gauche trop sombre.','Les étiquettes roses en haut signalent un risque (flou, bruit, surexposition…).']};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;e.stopPropagation();const x=INFO[b.dataset.info];if(!x)return;
+ sheet(`<div class="sh-top"><h2>${x[0]}</h2><button data-x aria-label="Fermer">${svg('x')}</button></div><div class="card" style="font-size:15px;line-height:1.55">${x[1]}</div><div class="att" style="margin-top:0">${x[2]}</div>`)},true);
+
 /* ---------- feuille du bas ---------- */
 const sh=$('sheet'),veil=$('veil');
 function sheet(html){sh.innerHTML='<div class="grab"></div>'+html;veil.style.display='block';sh.scrollTop=0;requestAnimationFrame(()=>sh.classList.add('on'))}
@@ -780,7 +818,7 @@ gf.addEventListener('submit',async ev=>{
 if(window.supabase)boot();else window.addEventListener('load',boot);
 
 /* ---------- mise à jour de l'app ---------- */
-const VER='5';
+const VER='6';
 async function checkVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v!==VER){const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()}}catch(x){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
