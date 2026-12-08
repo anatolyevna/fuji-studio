@@ -1,6 +1,6 @@
 /* Service worker : Fuji Studio fonctionne hors ligne. Les favoris passent par Supabase (non interceptés). */
-var CACHE='fuji-v2';
-var SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+var CACHE='fuji-v3';
+var SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png?v=2','./icon-192.png?v=2','./icon-512.png?v=2'];
 var LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 var FONTS='https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap';
 self.addEventListener('install',function(e){self.skipWaiting();
