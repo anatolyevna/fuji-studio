@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
@@ -17,7 +17,8 @@
 :root{--iv:#F5F1E8;--be:#DAD1C3;--sa:#B4C1AF;--bl:#A5B6C7;--ro:#C7A49C;--an:#292C2B;--dk:#1c1e1d;--mu:#6d6a63;--nav:64px;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overscroll-behavior:none}
-body{background:var(--iv);color:var(--an);font:16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+html,body{background:var(--iv)}html.dark,html.dark body{background:var(--dk)}
+body{color:var(--an);font:16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--sa);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,6 +29,7 @@ h1{font-size:28px;line-height:1.1;font-weight:700;margin:4px 0 16px}
 
 /* barre du bas */
 #nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);display:flex;background:var(--iv);border-top:1px solid var(--be);z-index:20}
+#nav::after{content:'';position:absolute;left:0;right:0;top:100%;height:300px;background:inherit}
 #nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mu)}
 #nav svg{width:24px;height:24px}
 #nav button.on{color:var(--an);font-weight:700}
@@ -413,10 +415,13 @@ function go(id){
  TABS.forEach(([t])=>{$(t).classList.toggle('on',t===id)});
  [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
  document.body.classList.toggle('dark',id==='sim');
- document.querySelector('meta[name=theme-color]').content=id==='sim'?'#1c1e1d':'#F5F1E8';
+ paint();
  if(id==='fav')drawFav();
  if(id==='sim')requestAnimationFrame(()=>upd(true));
 }
+
+/* fond de la page (zones de l'encoche et du bas de l'écran) assorti à l'écran affiché */
+function paint(){const g=document.getElementById('gate');const d=document.body.classList.contains('dark')&&!(g&&!g.hidden);document.documentElement.classList.toggle('dark',d);document.querySelector('meta[name=theme-color]').content=d?'#1c1e1d':'#F5F1E8'}
 
 /* ---------- toast ---------- */
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
@@ -446,8 +451,8 @@ window.addEventListener('online',pull);
 
 /* écran de connexion : la première fois seulement */
 const gate=$('gate'),gf=$('gform'),gmsg=$('gmsg');
-const showGate=()=>{gate.hidden=false};
-const hideGate=()=>{gate.hidden=true};
+const showGate=()=>{gate.hidden=false;paint()};
+const hideGate=()=>{gate.hidden=true;paint()};
 function connect(ses){uid=ses.user.id;setAuthed(true);hideGate();pull()}
 function boot(){
  const lib=window.supabase;
@@ -473,7 +478,7 @@ gf.addEventListener('submit',async ev=>{
 if(window.supabase)boot();else window.addEventListener('load',boot);
 
 /* ---------- mise à jour de l'app ---------- */
-const VER='3';
+const VER='4';
 async function checkVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v!==VER){const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()}}catch(x){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
