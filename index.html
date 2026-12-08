@@ -41,48 +41,65 @@ body.dark #nav button.on{color:var(--iv)}
 body.dark #nav button.on .pill{background:#3a3e3c}
 
 /* simulateur */
-#sim{background:var(--dk);color:#eae6dd;padding:calc(var(--st) + 8px) 0 0}
+#sim{background:var(--dk);color:#eae6dd;padding:8px 0 0}
 #sim.on{display:flex;flex-direction:column;overflow:hidden}
 .sgrid{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1200px;margin:0 auto}
 .left{flex:none;padding:0 12px}
 .right{flex:1;min-height:0;display:flex;flex-direction:column}
 @media (min-width:880px) and (orientation:landscape){.sgrid{flex-direction:row;gap:14px;padding:0 14px}.left{flex:1.5;padding:0;overflow-y:auto}.right{flex:1}}
-.view{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#000}
-.layer{position:absolute;inset:0}
-#expo,#look{position:absolute;inset:0}
+.view{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#000;touch-action:pan-y}
+#render,#look,#snap{position:absolute;inset:0}
+#snap{display:none;overflow:hidden}
 .scene{position:absolute;inset:0;transition:transform .35s ease}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%}
-#mood,#tint,#noise,#grain{position:absolute;inset:0;pointer-events:none}
+#mood,#tint,#mist,#noise,#grain{position:absolute;inset:0;pointer-events:none}
 #noise,#grain{background-repeat:repeat;mix-blend-mode:overlay}
-.evf{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(18,19,19,.62);font-size:12px;color:#f1ede4;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+#gridsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+#split{position:absolute;top:0;bottom:0;width:2px;background:var(--iv);display:none;pointer-events:none}
+#split span{position:absolute;top:8px;font-size:11px;background:var(--iv);color:var(--an);padding:2px 7px;border-radius:7px;font-weight:700}
+#split span:first-child{right:8px}#split span:last-child{left:8px}
+#hist{position:absolute;left:8px;bottom:34px;width:128px;height:48px;background:rgba(18,19,19,.6);border-radius:8px;display:none}
+.evf{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:9px;padding:6px 36px 6px 10px;background:rgba(18,19,19,.62);font-size:12px;color:#f1ede4;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .evf b{font-weight:500}
-.scale{margin-left:auto;position:relative;width:96px;height:14px;flex:none}
+.scale{margin-left:auto;position:relative;width:90px;height:14px;flex:none}
 .scale i{position:absolute;top:5px;height:4px;width:1px;background:#bdb8ae}
 .scale i.z{height:8px;top:3px;background:#f1ede4}
 .scale em{position:absolute;top:0;width:3px;height:14px;border-radius:2px;background:var(--ro);transform:translateX(-1px)}
-.chips{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;pointer-events:none}
+.chips{position:absolute;top:30px;left:8px;right:52px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}
 .chips span{font-size:11px;background:var(--ro);color:var(--an);padding:3px 8px;border-radius:8px}
-.chips span.info{background:rgba(245,241,232,.88)}
+.chips span.info{background:rgba(245,241,232,.9)}
 .fid{position:absolute;left:8px;top:8px;font-size:10px;color:#e7e2d8;background:rgba(18,19,19,.55);padding:2px 7px;border-radius:7px}
-.zoombtn{position:absolute;right:8px;bottom:34px;width:36px;height:36px;border-radius:10px;background:rgba(18,19,19,.55);display:grid;place-items:center;color:#f1ede4}
-.zoombtn svg{width:20px;height:20px}
-.zoombtn.on{background:var(--iv);color:var(--an)}
-.dof{margin-top:8px;background:#232625;border-radius:12px;padding:6px 8px 8px}
+.vbtns{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:5px}
+.vb{width:36px;height:36px;border-radius:10px;background:rgba(18,19,19,.55);display:grid;place-items:center;color:#f1ede4}
+.vb svg{width:20px;height:20px}
+.vb.on{background:var(--iv);color:var(--an)}
+.cmpbar{display:none;margin-top:8px;background:#232625;border-radius:12px;padding:8px 10px;font-size:12px;color:#cfcac0}
+.cmpbar.on{display:block}
+.cmpbar .cr{display:grid;grid-template-columns:22px 1fr;gap:6px;margin-bottom:4px}
+.cmpbar .cr b{color:var(--an);background:var(--iv);border-radius:6px;text-align:center;font-size:11px}
+.cmpbar em{font-style:normal;color:var(--ro);font-weight:700}
+.cmpbar .mini{margin-top:6px}
+.dof{position:relative;margin-top:8px;background:#232625;border-radius:12px;padding:6px 8px 8px}
 .dof svg{display:block;width:100%;height:64px;touch-action:none;cursor:pointer}
 .dofr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:11px;color:#9a958c;margin-top:2px}
 .dofr b{display:block;font-size:13px;color:#eae6dd;font-weight:500;font-variant-numeric:tabular-nums}
-.tabs{display:flex;gap:4px;padding:10px 12px 6px;flex:none}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scrollbar-width:none;flex:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;background:#262928;color:#e7e2d8;border-radius:16px;padding:7px 12px;font-size:12.5px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.quick button.ask{background:var(--sa);color:var(--an);font-weight:500}
+.quick svg{width:16px;height:16px}
+.tabs{display:flex;gap:4px;padding:8px 12px 6px;flex:none}
 .tabs button{flex:1;padding:8px 4px;border-radius:10px;font-size:12.5px;color:#a8a399;background:#262928;min-height:36px}
 .tabs button.on{background:var(--iv);color:var(--an);font-weight:500}
 .panel{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 12px 12px}
 .grp{display:none}.grp.on{display:grid;gap:12px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lbl{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a8a399;margin-bottom:6px}
+.lbl>span{display:inline-flex;align-items:center}
 .lbl b{color:#eae6dd;font-weight:500;font-variant-numeric:tabular-nums}
 .seg{display:flex;background:#2c2f2e;border-radius:12px;padding:3px;gap:2px}
-.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:13px;color:#b9b4aa;min-height:36px;text-align:center}
+.seg button{flex:1;padding:8px 3px;border-radius:9px;font-size:12.5px;color:#b9b4aa;min-height:36px;text-align:center}
 .seg button.on{background:var(--iv);color:var(--an);font-weight:500}
-.seg button:disabled{opacity:.35}
+.seg button:disabled{opacity:.3}
 .ring{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:4px;padding:5px 45%;background:#262928;border-radius:12px;scrollbar-width:none}
 .ring::-webkit-scrollbar{display:none}
 .ring button{flex:none;scroll-snap-align:center;min-width:46px;padding:0 6px;height:40px;display:grid;place-items:center;font-size:14px;color:#8f8a81;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -90,7 +107,9 @@ body.dark #nav button.on .pill{background:#3a3e3c}
 .ring.auto{opacity:.45}
 .ring.auto button.on{background:var(--sa)}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#262928;border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}
+.tog>span{display:block}
 .tog small{display:block;color:#9a958c;font-size:12px}
+.tog.off{opacity:.4;pointer-events:none}
 .sw{width:52px;height:32px;border-radius:16px;background:#3a3e3c;position:relative;flex:none}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:13px;background:#b9b4aa;transition:transform .2s}
 .sw.on{background:var(--sa)}.sw.on::after{transform:translateX(20px);background:var(--iv)}
@@ -98,20 +117,30 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grid3 button{background:#262928;border-radius:11px;padding:9px 4px;font-size:12.5px;color:#cfcac0;min-height:44px;line-height:1.2}
 .grid3 button.on{background:var(--iv);color:var(--an);font-weight:500}
+.grid3 button:disabled{opacity:.3}
 .hint{font-size:13px;color:#c9c4ba}
-.i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:10px;border:1px solid #6d6a63;color:#cfcac0;font:italic 600 12px/1 Georgia,serif;vertical-align:middle;margin-left:4px;position:relative}
-.i::before{content:'';position:absolute;inset:-12px}
-.lbl>span{display:inline-flex;align-items:center}
-.mini .i.big{flex:none;width:44px;height:auto;border-radius:11px;background:#2c2f2e;margin:0;font-size:15px}
-.dof{position:relative}.dofi{position:absolute;right:6px;top:6px;z-index:2;background:#232625}
-.evfi{position:absolute;right:6px;bottom:30px;background:rgba(18,19,19,.55);border-color:#8f8a81;z-index:3}
-.zoombtn{bottom:58px!important}
 .mini{display:flex;gap:8px}
 .mini button{flex:1;background:#2c2f2e;border-radius:11px;padding:10px;font-size:13px;color:#eae6dd}
-.acts{display:flex;gap:10px;padding:8px 12px 10px;flex:none;border-top:1px solid #2c2f2e}
+.wide{width:100%;background:var(--sa);color:var(--an);border-radius:12px;padding:11px;font-weight:500;font-size:14px}
+.acts{display:flex;gap:10px;padding:8px 12px 8px;flex:none;border-top:1px solid #2c2f2e}
 .cta{flex:1;background:var(--ro);color:var(--an);font-weight:500;font-size:15px;padding:12px 16px;border-radius:14px;text-align:center}
 .heart{width:50px;border-radius:14px;background:#2c2f2e;display:grid;place-items:center}
 .heart svg{width:24px;height:24px}
+.i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:10px;border:1px solid #6d6a63;color:#cfcac0;font:italic 600 12px/1 Georgia,serif;margin-left:5px;position:relative;flex:none}
+.i::before{content:'';position:absolute;inset:-12px}
+.mini .i.big{width:44px;height:auto;border-radius:11px;background:#2c2f2e;margin:0;font-size:15px}
+.dofi{position:absolute;right:6px;top:6px;z-index:2;background:#232625}
+.evfi{position:absolute;right:6px;bottom:5px;background:rgba(18,19,19,.55);border-color:#8f8a81;z-index:3}
+/* assistant (feuille claire) */
+.ag{margin-bottom:12px}
+.ag h3{font-size:14px;font-weight:500;color:var(--mu);margin:0 0 6px}
+.ag .opts{display:flex;flex-wrap:wrap;gap:6px}
+.ag .opts button{background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:8px 12px;font-size:14px}
+.ag .opts button.on{background:var(--an);color:var(--iv);border-color:var(--an)}
+.res{background:#fff;border:1px solid #ece6da;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:14px}
+.res p{margin:0 0 6px}.res p:last-child{margin:0}
+.kv2{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv2 span{color:var(--mu)}
 
 /* listes claires */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -171,79 +200,82 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
   <div class="sgrid">
     <div class="left">
       <div class="view" id="view">
-        <div id="expo"><div id="look">
-          <div class="scene" id="scene"></div>
-          <div id="mood"></div><div id="tint"></div>
-        </div></div>
-        <div id="noise"></div><div id="grain"></div>
+        <div id="render"><div id="look"><div class="scene" id="scene"></div><div id="mood"></div><div id="tint"></div><div id="mist"></div></div><div id="noise"></div><div id="grain"></div></div>
+        <div id="snap"></div>
+        <svg id="gridsvg" viewBox="0 0 300 200" preserveAspectRatio="none"></svg>
+        <div id="split"><span>A</span><span>B</span></div>
+        <canvas id="hist" width="128" height="48"></canvas>
         <div class="fid" id="fid">Simulation physique</div>
         <div class="chips" id="chips"></div>
-        <button class="zoombtn" id="zoom" aria-label="Agrandir le sujet"></button>
+        <div class="vbtns">
+          <button class="vb" id="bCmp" aria-label="Comparer avant / après"></button>
+          <button class="vb" id="bHist" aria-label="Histogramme"></button>
+          <button class="vb" id="bGrid" aria-label="Grille de composition"></button>
+          <button class="vb" id="zoom" aria-label="Agrandir le sujet"></button>
+        </div>
         <div class="evf" id="evf"></div><button class="i evfi" data-info="evf" aria-label="Explication de la bande du viseur">i</button>
       </div>
+      <div class="cmpbar" id="cmpbar"></div>
       <div class="dof"><button class="i dofi" data-info="dof" aria-label="Explication du schéma">i</button>
         <svg id="dofsvg" aria-label="Zone de netteté selon la distance"></svg>
-        <div class="dofr">
-          <div>Proche<b id="dN"></b></div><div>Loin<b id="dF"></b></div><div>Zone nette<b id="dT"></b></div><div>Hyperfocale<b id="dH"></b></div>
-        </div>
+        <div class="dofr"><div>Proche<b id="dN"></b></div><div>Loin<b id="dF"></b></div><div>Zone nette<b id="dT"></b></div><div>Hyperfocale<b id="dH"></b></div></div>
       </div>
     </div>
     <div class="right">
+      <div class="quick" id="quick"></div>
       <div class="tabs" id="stabs">
-        <button class="on" data-g="gE">Exposition</button><button data-g="gO">Optique</button><button data-g="gL">Lumière</button><button data-g="gR">Rendu</button>
+        <button class="on" data-g="gE">Exposition</button><button data-g="gO">Optique</button><button data-g="gL">Scène</button><button data-g="gR">Rendu</button>
       </div>
       <div class="panel">
         <div class="grp on" id="gE">
-          <div><div class="lbl"><span>Photo ou vidéo <button class="i" data-info="kind" aria-label="Explication">i</button></span></div><div class="seg" id="kind"><button class="on" data-v="photo">Photo</button><button data-v="video">Vidéo</button></div></div>
-          <div id="vidbox" style="display:none;gap:12px">
-            <div><div class="lbl"><span>Format <button class="i" data-info="vfmt" aria-label="Explication">i</button></span><b id="vfmtL"></b></div><div class="seg" id="vfmt"></div></div>
-            <div style="margin-top:12px"><div class="lbl"><span>Images par seconde <button class="i" data-info="fps" aria-label="Explication">i</button></span><b id="fpsL"></b></div><div class="seg" id="vfps"></div></div>
-          </div>
-          <div><div class="lbl"><span>Mode <button class="i" data-info="mode" aria-label="Explication">i</button></span><b id="modeL"></b></div>
-            <div class="seg" id="mode"><button data-v="A">A</button><button data-v="S">S</button><button data-v="M">M</button></div></div>
-          <div><div class="lbl"><span>Ouverture <button class="i" data-info="ap" aria-label="Explication">i</button></span><b id="apL"></b></div><div class="ring" id="ringA"></div></div>
-          <div><div class="lbl"><span>Vitesse <button class="i" data-info="sp" aria-label="Explication">i</button></span><b id="spL"></b></div><div class="ring" id="ringS"></div></div>
-          <div><div class="lbl"><span>ISO <button class="i" data-info="iso" aria-label="Explication">i</button></span><b id="isoL"></b></div>
-            <div class="ring" id="ringI"></div>
-            <div class="tog" style="margin-top:8px"><span>ISO Auto <button class="i" data-info="isoAuto" aria-label="Explication">i</button><small>Jusqu'à 6400</small></span><button class="sw" id="isoAuto" aria-label="ISO Auto"></button></div></div>
-          <div id="ecBox"><div class="lbl"><span>Correction d'exposition <button class="i" data-info="ec" aria-label="Explication">i</button></span><b id="ecL"></b></div>
-            <input type="range" id="ec" min="-9" max="9" step="1" value="0" aria-label="Correction d'exposition"></div>
-          <div class="tog"><span>Filtre ND intégré <button class="i" data-info="nd" aria-label="Explication">i</button><small>−4 IL de lumière</small></span><button class="sw" id="nd" aria-label="Filtre ND"></button></div>
-          <div id="shutBox"><div class="lbl"><span>Obturateur <button class="i" data-info="shut" aria-label="Explication">i</button></span></div>
-            <div class="seg" id="shut"><button data-v="M">Mécanique</button><button data-v="E">Électronique</button></div></div>
+          <div><div class="lbl"><span>Photo ou vidéo<button class="i" data-info="kind" aria-label="Explication">i</button></span></div><div class="seg" id="kind"><button data-v="photo">Photo</button><button data-v="video">Vidéo</button></div></div>
+          <div class="vonly"><div class="lbl"><span>Format<button class="i" data-info="vfmt" aria-label="Explication">i</button></span><b id="vfmtL"></b></div><div class="seg" id="vfmt"></div></div>
+          <div class="vonly"><div class="lbl"><span>Images par seconde<button class="i" data-info="fps" aria-label="Explication">i</button></span><b id="fpsL"></b></div><div class="seg" id="vfps"></div></div>
+          <div><div class="lbl"><span>Mode<button class="i" data-info="mode" aria-label="Explication">i</button></span><b id="modeL"></b></div><div class="seg" id="mode"><button data-v="A">A</button><button data-v="S">S</button><button data-v="M">M</button></div></div>
+          <div><div class="lbl"><span>Ouverture<button class="i" data-info="ap" aria-label="Explication">i</button></span><b id="apL"></b></div><div class="ring" id="ringA"></div></div>
+          <div><div class="lbl"><span>Vitesse<button class="i" data-info="sp" aria-label="Explication">i</button></span><b id="spL"></b></div><div class="ring" id="ringS"></div></div>
+          <div><div class="lbl"><span>ISO<button class="i" data-info="iso" aria-label="Explication">i</button></span><b id="isoL"></b></div><div class="ring" id="ringI"></div>
+            <div class="tog" style="margin-top:8px"><span>ISO Auto<button class="i" data-info="isoAuto" aria-label="Explication">i</button><small>Jusqu'à 6400</small></span><button class="sw" id="isoAuto" aria-label="ISO Auto"></button></div></div>
+          <div class="monly"><button class="wide" id="expOK">Exposer correctement</button></div>
+          <div id="ecBox"><div class="lbl"><span>Correction d'exposition<button class="i" data-info="ec" aria-label="Explication">i</button></span><b id="ecL"></b></div><input type="range" id="ec" min="-9" max="9" step="1" value="0" aria-label="Correction d'exposition"></div>
+          <div><div class="lbl"><span>Mesure de la lumière<button class="i" data-info="meter" aria-label="Explication">i</button></span></div><div class="seg" id="meter"><button data-v="multi">Multi</button><button data-v="spot">Spot</button></div></div>
+          <div><div class="lbl"><span>Plage dynamique<button class="i" data-info="dr" aria-label="Explication">i</button></span><b id="drL"></b></div><div class="seg" id="dr"><button data-v="auto">Auto</button><button data-v="100">100 %</button><button data-v="200">200 %</button><button data-v="400">400 %</button></div></div>
+          <div class="tog"><span>Filtre ND intégré<button class="i" data-info="nd" aria-label="Explication">i</button><small>−4 IL de lumière</small></span><button class="sw" id="nd" aria-label="Filtre ND"></button></div>
+          <div class="ponly tog"><span>Flash intégré<button class="i" data-info="flash" aria-label="Explication">i</button><small id="flashS">Portée selon l'ouverture et l'ISO</small></span><button class="sw" id="flash" aria-label="Flash"></button></div>
+          <div class="ponly"><div class="lbl"><span>Obturateur<button class="i" data-info="shut" aria-label="Explication">i</button></span></div><div class="seg" id="shut"><button data-v="M">Mécanique</button><button data-v="E">Électronique</button></div></div>
+          <div class="vonly"><div class="lbl"><span>Profil vidéo<button class="i" data-info="logp" aria-label="Explication">i</button></span></div><div class="seg" id="logp"><button data-v="std">Standard</button><button data-v="flog">F-Log</button><button data-v="flog2">F-Log2</button></div>
+            <div class="tog" style="margin-top:8px"><span>Aperçu converti<button class="i" data-info="lut" aria-label="Explication">i</button><small>Comme après étalonnage</small></span><button class="sw" id="lut" aria-label="Aperçu converti"></button></div></div>
         </div>
 
         <div class="grp" id="gO">
-          <div><div class="lbl"><span>Configuration optique <button class="i" data-info="lens" aria-label="Explication">i</button></span></div>
-            <div class="seg" id="lens"><button data-f="18.4">WCL · 28</button><button data-f="23">Natif · 35</button><button data-f="32.9">TCL · 50</button></div></div>
-          <div><div class="lbl"><span>Distance du sujet <button class="i" data-info="sd" aria-label="Explication">i</button></span><b id="sdL"></b></div>
-            <input type="range" id="sdist" min="0" max="100" aria-label="Distance du sujet"></div>
-          <div><div class="lbl"><span>Mise au point <button class="i" data-info="fd" aria-label="Explication">i</button></span><b id="fdL"></b></div>
-            <input type="range" id="focus" min="0" max="100" aria-label="Distance de mise au point"></div>
-          <div class="mini"><button id="afS">Mise au point sur le sujet</button><button id="afH">Hyperfocale</button><button class="i big" data-info="hyp" aria-label="Explication hyperfocale">i</button></div>
+          <div><div class="lbl"><span>Configuration optique<button class="i" data-info="lens" aria-label="Explication">i</button></span></div><div class="seg" id="lens"><button data-f="18.4">WCL · 28</button><button data-f="23">Natif · 35</button><button data-f="32.9">TCL · 50</button></div></div>
+          <div><div class="lbl"><span>Téléconvertisseur numérique<button class="i" data-info="tc" aria-label="Explication">i</button></span></div><div class="seg" id="tc"><button data-v="1">Off</button><button data-v="1.43">50 mm</button><button data-v="2">70 mm</button></div></div>
+          <div class="tog"><span>Garder la taille du sujet<button class="i" data-info="same" aria-label="Explication">i</button><small>Je recule ou j'avance quand je change d'optique</small></span><button class="sw" id="same" aria-label="Garder la taille du sujet"></button></div>
+          <div><div class="lbl"><span>Distance du sujet<button class="i" data-info="sd" aria-label="Explication">i</button></span><b id="sdL"></b></div><input type="range" id="sdist" min="0" max="100" aria-label="Distance du sujet"></div>
+          <div><div class="lbl"><span>Mise au point<button class="i" data-info="fd" aria-label="Explication">i</button></span><b id="fdL"></b></div><input type="range" id="focus" min="0" max="100" aria-label="Distance de mise au point"></div>
+          <div class="mini"><button id="afS">Mise au point sur le sujet</button><button id="afH">Hyperfocale</button><button class="i big" data-info="hyp" aria-label="Explication">i</button></div>
+          <div><div class="lbl"><span>Filtre vissé<button class="i" data-info="filt" aria-label="Explication">i</button></span><b id="filtL"></b></div><div class="grid3" id="filt"></div></div>
           <div class="hint" id="hint"></div>
         </div>
 
         <div class="grp" id="gL">
-          <div><div class="lbl"><span>Lumière <button class="i" data-info="lp" aria-label="Explication">i</button></span><b id="lpL"></b></div><div class="grid3" id="lp"></div></div>
-          <div><div class="lbl"><span>Intensité <button class="i" data-info="li" aria-label="Explication">i</button></span><b id="liL"></b></div>
-            <input type="range" id="li" min="-6" max="6" step="1" value="0" aria-label="Intensité de la lumière"></div>
-          <div><div class="lbl"><span>Le sujet <button class="i" data-info="mv" aria-label="Explication">i</button></span></div>
-            <div class="seg" id="mv"><button data-v="0">Immobile</button><button data-v="1.4">Marche</button><button data-v="4">Court</button><button data-v="7">Vélo</button></div></div>
-          <div><div class="lbl"><span>Prise en main <button class="i" data-info="hold" aria-label="Explication">i</button></span></div>
-            <div class="seg" id="hold"><button data-v="hand">Main levée</button><button data-v="tri">Trépied</button></div></div>
-          <div class="tog"><span>Stabilisation (IBIS) <button class="i" data-info="ibis" aria-label="Explication">i</button></span><button class="sw" id="ibis" aria-label="Stabilisation"></button></div>
+          <div><div class="lbl"><span>Scène<button class="i" data-info="scene" aria-label="Explication">i</button></span></div><div class="grid3" id="scn"></div></div>
+          <div><div class="lbl"><span>Sujet<button class="i" data-info="subj" aria-label="Explication">i</button></span></div><div class="seg" id="subj"><button data-v="person">Personne</button><button data-v="dogS">Petit chien</button><button data-v="dogL">Grand chien</button><button data-v="none">Aucun</button></div></div>
+          <div><div class="lbl"><span>Lumière<button class="i" data-info="lp" aria-label="Explication">i</button></span><b id="lpL"></b></div><div class="grid3" id="lp"></div></div>
+          <div><div class="lbl"><span>Intensité<button class="i" data-info="li" aria-label="Explication">i</button></span><b id="liL"></b></div><input type="range" id="li" min="-6" max="6" step="1" value="0" aria-label="Intensité de la lumière"></div>
+          <div><div class="lbl"><span>Le sujet bouge<button class="i" data-info="mv" aria-label="Explication">i</button></span></div><div class="seg" id="mv"><button data-v="0">Immobile</button><button data-v="1.4">Marche</button><button data-v="4">Court</button><button data-v="7">Vélo</button></div></div>
+          <div><div class="lbl"><span>Prise en main<button class="i" data-info="hold" aria-label="Explication">i</button></span></div><div class="seg" id="hold"><button data-v="hand">Main levée</button><button data-v="tri">Trépied</button></div></div>
+          <div class="tog"><span>Stabilisation (IBIS)<button class="i" data-info="ibis" aria-label="Explication">i</button></span><button class="sw" id="ibis" aria-label="Stabilisation"></button></div>
         </div>
 
         <div class="grp" id="gR">
-          <div><div class="lbl"><span>Simulation de film <button class="i" data-info="fs" aria-label="Explication">i</button></span><b id="fsL"></b></div><div class="grid3" id="fs"></div></div>
-          <div><div class="lbl"><span>Balance des blancs <button class="i" data-info="wb" aria-label="Explication">i</button></span><b id="wbL"></b></div>
+          <div><div class="lbl"><span>Simulation de film<button class="i" data-info="fs" aria-label="Explication">i</button></span><b id="fsL"></b></div><div class="grid3" id="fs"></div></div>
+          <div><div class="lbl"><span>Balance des blancs<button class="i" data-info="wb" aria-label="Explication">i</button></span><b id="wbL"></b></div>
             <div class="seg" id="wb"><button data-v="auto">Auto</button><button data-v="5500">Soleil</button><button data-v="7500">Ombre</button><button data-v="3000">Incand.</button><button data-v="K">K</button></div>
             <input type="range" id="kel" min="2500" max="10000" step="100" value="5500" aria-label="Température en kelvins" style="margin-top:6px"></div>
-          <div><div class="lbl"><span>Effet grain <button class="i" data-info="gr" aria-label="Explication">i</button></span></div>
-            <div class="seg" id="gr"><button data-v="0">Off</button><button data-v="1">Faible</button><button data-v="2">Fort</button></div></div>
-          <div><div class="lbl"><span>Taille du grain <button class="i" data-info="grs" aria-label="Explication">i</button></span></div>
-            <div class="seg" id="grs"><button data-v="s">Petit</button><button data-v="l">Grand</button></div></div>
+          <div><div class="lbl"><span>Color Chrome<button class="i" data-info="cc" aria-label="Explication">i</button></span></div><div class="seg" id="cc"><button data-v="0">Off</button><button data-v="1">Faible</button><button data-v="2">Fort</button></div></div>
+          <div><div class="lbl"><span>Effet grain<button class="i" data-info="gr" aria-label="Explication">i</button></span></div><div class="seg" id="gr"><button data-v="0">Off</button><button data-v="1">Faible</button><button data-v="2">Fort</button></div></div>
+          <div><div class="lbl"><span>Taille du grain<button class="i" data-info="grs" aria-label="Explication">i</button></span></div><div class="seg" id="grs"><button data-v="s">Petit</button><button data-v="l">Grand</button></div></div>
         </div>
       </div>
       <div class="acts"><button class="cta" id="go">Reproduire sur mon Fujifilm</button><button class="heart" id="save" aria-label="Enregistrer en favori"></button></div>
@@ -251,7 +283,9 @@ input[type=range]{width:100%;accent-color:var(--sa);height:30px;margin:0}
   </div>
 </section>
 
-<section class="pg" id="pho"><div class="in"><h1>Je veux photographier…</h1><div class="tiles" id="phoT"></div></div></section>
+<section class="pg" id="pho"><div class="in"><h1>Je veux photographier…</h1><div class="tiles" id="phoT"></div>
+<h1 style="margin-top:26px">Mon matériel</h1><div id="gear"></div>
+<h1 style="margin-top:26px">Filtres conseillés</h1><div class="sub" style="margin:-8px 0 12px">49 mm, vissés sur la bague AR-X100</div><div id="filtc"></div></div></section>
 
 <section class="pg" id="vid"><div class="in"><h1>Je veux filmer…</h1>
   <div class="card"><b>Vitesse selon les images par seconde</b>
@@ -314,6 +348,11 @@ cine:'<rect x="3" y="8" width="18" height="12" rx="1"/><path d="M3 8l3-4 4 4M10 
 slow:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
 zoomIn:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11h5M11 8.5v5"/>',
 zoomOut:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11h5"/>',
+torii:'<path d="M3 6c6 1.5 12 1.5 18 0M5 9h14M7 7v13M17 7v13"/>',
+spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+grid3:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>',
+hist:'<path d="M4 20V14M8 20V9M12 20V5M16 20V11M20 20V16"/>',
+cmp:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18"/>',
 walk:'<circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6-3-3 2-5 3 3h3M12 15l3 6"/>'};
 const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${I[k]}</svg>`;
 const $=id=>document.getElementById(id);
@@ -347,6 +386,12 @@ const PHO=[
  att:['De jour, sans le filtre ND, la photo sera blanche.','Le retardateur évite le flou dû à l\'appui sur le déclencheur.'],sim:{a:15,fd:6,f:23}},
 {id:'contre',nom:'Contre-jour',ic:'back',r:{Mode:'A',Ouverture:'f/2.8 – f/4',Vitesse:'Auto',ISO:'Auto',Correction:'+1 à +2 IL (visage) ou −1 IL (silhouette)',Mesure:'Spot',Film:'Classic Neg.'},
  att:['Choisis d\'abord : visage lisible ou silhouette noire ?','Le flash intégré peut déboucher le visage.'],sim:{a:4,fd:2,f:23}},
+{id:'temple',nom:'Temple ou sanctuaire',ic:'torii',r:{Mode:'A',Ouverture:'f/5.6 – f/8',Vitesse:'Auto',ISO:'Auto',Optique:'WCL · 28 mm ou natif',"Mise au point":'AF-S',Film:'Classic Chrome ou PROVIA'},
+ att:['Arrive tôt le matin : moins de monde et une lumière douce.','Respecte les endroits où la photo est interdite, souvent à l\'intérieur des bâtiments.']},
+{id:'illum',nom:'Illuminations d\'hiver',ic:'spark',r:{Mode:'A',Ouverture:'f/2 – f/2.8',Vitesse:'Auto, minimum 1/30',ISO:'Auto, maximum 6400',Correction:'−1/3 à −2/3 IL',Optique:'Natif · 35 mm',Film:'Classic Neg.'},
+ att:['À f/2, les lumières du fond deviennent de grands ronds flous (bokeh).','Sans correction négative, les lumières deviennent blanches et perdent leur couleur.']},
+{id:'flocons',nom:'Neige qui tombe',ic:'snow',r:{Mode:'S',Ouverture:'Auto',Vitesse:'1/500 (flocons figés) ou 1/30 (traits)',ISO:'Auto',Correction:'+2/3 IL',"Mise au point":'AF-S sur le sujet',Film:'PROVIA ou ACROS'},
+ att:['Le flash éclaire les flocons tout proches : effet magique ou gênant, à tester.','Garde la bague AR-X100 et le filtre PRF-49 montés pour protéger l\'appareil.']},
 {id:'interieur',nom:'Intérieur sombre',ic:'indoor',r:{Mode:'A',Ouverture:'f/2',Vitesse:'Auto, minimum 1/60',ISO:'Auto, maximum 6400',Optique:'Natif · 35 mm',Film:'Classic Neg. ou ETERNA'},
  att:['Rapproche-toi d\'une fenêtre ou d\'une lampe.','Au-delà de 6400, le bruit devient bien visible.'],sim:{a:0,fd:2,f:23}}];
 
@@ -362,38 +407,91 @@ const VID=[
 {id:'panov',nom:'Paysage en mouvement',ic:'land',r:{Format:'4K · 24p',Vitesse:'1/50',Ouverture:'f/8',ISO:'125',"Filtre ND":'Activé si soleil',Optique:'WCL · 28 mm',Film:'Velvia'},
  att:['Tourne très lentement : environ 5 à 10 secondes pour un demi-tour.','Commence et termine le mouvement par une seconde immobile.']}];
 
-/* ---------- scène dessinée (une couche par distance, en mètres) ---------- */
-const W=1200,H=800,HZ=H*.6,KG=.37*H*2; /* sol : y = horizon + KG / distance */
-const LAYERS=[{d:1e5,draw:sky},{d:3000,draw:mount},{d:28,draw:temple},{d:10,draw:trees},{d:4.5,draw:lantern},{d:2,person:true},{d:0.7,draw:grass}];
-const scene=$('scene');
-LAYERS.forEach(L=>{const c=document.createElement('canvas');c.width=W;c.height=H;L.el=c;L.g=c.getContext('2d');if(L.draw)L.draw(L.g);scene.appendChild(c)});
-const PL=LAYERS.find(L=>L.person);
-function sky(g){let s=g.createLinearGradient(0,0,0,H);s.addColorStop(0,'#c9a9a1');s.addColorStop(.45,'#ecd3b8');s.addColorStop(.6,'#f2e2cc');g.fillStyle=s;g.fillRect(0,0,W,H);
- let gr=g.createLinearGradient(0,HZ,0,H);gr.addColorStop(0,'#a7b39f');gr.addColorStop(1,'#6f7d68');g.fillStyle=gr;g.fillRect(0,HZ,W,H*.4);
+/* ---------- scènes dessinées : une couche par distance (m) ; rel = luminosité réelle de la couche en IL ---------- */
+const W=1200,H=800,HZ=H*.6,PXM=570,CAMH=1.04,KG=PXM*CAMH; /* sol : y = horizon + KG / distance ; taille : PXM / distance px par mètre */
+const gy=d=>HZ+KG/d,px=d=>PXM/d;
+function grad(g,y0,y1,cs){const s=g.createLinearGradient(0,y0,0,y1);cs.forEach((c,i)=>s.addColorStop(i/(cs.length-1),c));return s}
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()}
+/* jardin */
+function skyG(g){g.fillStyle=grad(g,0,H*.6,['#c9a9a1','#ecd3b8','#f2e2cc']);g.fillRect(0,0,W,H*.6);g.fillStyle=grad(g,HZ,H,['#a7b39f','#6f7d68']);g.fillRect(0,HZ,W,H*.4);
  g.fillStyle='rgba(255,240,215,.9)';g.beginPath();g.arc(W*.78,H*.36,34,0,7);g.fill()}
-function mount(g){g.fillStyle='#9aa3b3';g.beginPath();g.moveTo(0,H*.6);g.lineTo(W*.22,H*.5);g.lineTo(W*.5,H*.24);g.quadraticCurveTo(W*.53,H*.22,W*.56,H*.25);g.lineTo(W*.86,H*.52);g.lineTo(W,H*.56);g.lineTo(W,H*.62);g.lineTo(0,H*.62);g.fill();
- g.fillStyle='#f4efe6';g.beginPath();g.moveTo(W*.44,H*.3);g.lineTo(W*.5,H*.24);g.quadraticCurveTo(W*.53,H*.22,W*.56,H*.25);g.lineTo(W*.62,H*.31);g.lineTo(W*.58,H*.3);g.lineTo(W*.55,H*.33);g.lineTo(W*.51,H*.3);g.lineTo(W*.48,H*.33);g.fill()}
-function temple(g){const x=W*.66,y=H*.6;g.fillStyle='#5b4a46';g.fillRect(x,y-60,90,60);g.fillStyle='#3e3634';g.beginPath();g.moveTo(x-22,y-58);g.quadraticCurveTo(x+45,y-80,x+112,y-58);g.lineTo(x+92,y-72);g.lineTo(x-2,y-72);g.fill();
- g.fillRect(x+10,y-110,70,30);g.beginPath();g.moveTo(x-6,y-108);g.quadraticCurveTo(x+45,y-128,x+96,y-108);g.lineTo(x+78,y-122);g.lineTo(x+12,y-122);g.fill()}
-function trees(g){g.fillStyle='#55654f';[[.05,250],[.14,300],[.88,280],[.97,240]].forEach(([p,h])=>{const x=W*p,y=H*.66;g.fillRect(x-6,y-h*.4,12,h*.4);g.beginPath();g.ellipse(x,y-h*.55,h*.28,h*.32,0,0,7);g.fill()})}
-function lantern(g){const x=W*.2,y=H*.82;g.fillStyle='#7d7469';g.fillRect(x-14,y-190,28,190);g.fillRect(x-46,y-12,92,14);g.fillStyle='#8e857a';g.fillRect(x-40,y-260,80,62);g.fillStyle='#f3d9a4';g.fillRect(x-24,y-248,48,36);
- g.fillStyle='#6c645a';g.beginPath();g.moveTo(x-70,y-258);g.lineTo(x,y-310);g.lineTo(x+70,y-258);g.fill()}
+function mountG(g,snow){g.fillStyle=snow?'#a9b6c8':'#9aa3b3';g.beginPath();g.moveTo(0,H*.6);g.lineTo(W*.22,H*.5);g.lineTo(W*.5,H*.24);g.quadraticCurveTo(W*.53,H*.22,W*.56,H*.25);g.lineTo(W*.86,H*.52);g.lineTo(W,H*.56);g.lineTo(W,H*.62);g.lineTo(0,H*.62);g.fill();
+ g.fillStyle='#f4efe6';g.beginPath();g.moveTo(W*(snow?.3:.44),H*(snow?.45:.3));g.lineTo(W*.5,H*.24);g.quadraticCurveTo(W*.53,H*.22,W*.56,H*.25);g.lineTo(W*(snow?.74:.62),H*(snow?.43:.31));g.lineTo(W*.58,H*(snow?.4:.3));g.lineTo(W*.55,H*.36);g.lineTo(W*.51,H*.32);g.lineTo(W*.47,H*.37);g.fill()}
+function templeG(g){const x=W*.66,y=gy(28),k=px(28)/20.36;g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='#5b4a46';g.fillRect(0,-60,90,60);g.fillStyle='#3e3634';g.beginPath();g.moveTo(-22,-58);g.quadraticCurveTo(45,-80,112,-58);g.lineTo(92,-72);g.lineTo(-2,-72);g.fill();
+ g.fillRect(10,-110,70,30);g.beginPath();g.moveTo(-6,-108);g.quadraticCurveTo(45,-128,96,-108);g.lineTo(78,-122);g.lineTo(12,-122);g.fill();g.restore()}
+function treesG(g,snow){[[.05,4.4],[.14,5.3],[.88,4.9],[.97,4.2]].forEach(([p,hm])=>{const x=W*p,y=gy(10),h=hm*px(10);g.fillStyle=snow?'#4a5a4a':'#55654f';g.fillRect(x-6,y-h*.4,12,h*.4);g.beginPath();g.ellipse(x,y-h*.55,h*.28,h*.32,0,0,7);g.fill();
+ if(snow){g.fillStyle='#f3f5f7';g.beginPath();g.ellipse(x,y-h*.8,h*.2,h*.08,0,Math.PI,0);g.fill()}})}
+function lanternG(g){const x=W*.2,y=gy(4.5),k=px(4.5)/126.7*1.0;g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='#7d7469';g.fillRect(-14,-190,28,190);g.fillRect(-46,-12,92,14);g.fillStyle='#8e857a';g.fillRect(-40,-260,80,62);g.fillStyle='#f3d9a4';g.fillRect(-24,-248,48,36);
+ g.fillStyle='#6c645a';g.beginPath();g.moveTo(-70,-258);g.lineTo(0,-310);g.lineTo(70,-258);g.fill();g.restore()}
+function grassG(g,col1='#4f5d48',col2='#65745d',fl=true){for(let i=0;i<70;i++){const x=(i*97)%W,h=60+((i*53)%90);g.strokeStyle=i%3?col1:col2;g.lineWidth=5;g.beginPath();g.moveTo(x,H+5);g.quadraticCurveTo(x+12,H-h*.6,x+(i%2?28:-20),H-h);g.stroke()}
+ if(fl)[[.08,.88],[.3,.92],[.86,.86],[.95,.93]].forEach(([p,q])=>{g.fillStyle='#e9c9c0';g.beginPath();g.arc(W*p,H*q,14,0,7);g.fill();g.fillStyle='#f3e4b8';g.beginPath();g.arc(W*p,H*q,5,0,7);g.fill()})}
+/* neige */
+function skyN(g){g.fillStyle=grad(g,0,HZ,['#a9bfd8','#dbe5ef','#eef2f6']);g.fillRect(0,0,W,HZ);g.fillStyle=grad(g,HZ,H,['#eef1f4','#f7f8fa']);g.fillRect(0,HZ,W,H-HZ)}
+function toriiN(g){const x=W*.58,y=gy(14),p=px(14),h=3.6*p,w=3.4*p;g.fillStyle='#b5413a';g.fillRect(x-w/2,y-h,.22*p,h);g.fillRect(x+w/2-.22*p,y-h,.22*p,h);g.fillRect(x-w/2-.2*p,y-h*.78,w+.4*p,.18*p);
+ g.fillStyle='#2e2b2b';g.beginPath();g.moveTo(x-w/2-.55*p,y-h-.05*p);g.quadraticCurveTo(x,y-h+.15*p,x+w/2+.55*p,y-h-.05*p);g.lineTo(x+w/2+.4*p,y-h+.22*p);g.lineTo(x-w/2-.4*p,y-h+.22*p);g.fill();
+ g.fillStyle='#f6f7f9';g.beginPath();g.ellipse(x,y-h-.08*p,w/2+.4*p,.1*p,0,Math.PI,0);g.fill()}
+function pinesN(g){[[.08,5],[.2,4],[.8,4.6],[.93,5.4]].forEach(([q,hm])=>{const x=W*q,y=gy(7),p=px(7),h=hm*p;g.fillStyle='#3f5246';for(let i=0;i<3;i++){const t=y-h*.25-i*h*.25;g.beginPath();g.moveTo(x-h*(.3-i*.07),t+h*.25);g.lineTo(x,t-h*.12);g.lineTo(x+h*(.3-i*.07),t+h*.25);g.fill();
+ g.fillStyle='#f3f6f8';g.beginPath();g.moveTo(x-h*(.12-i*.03),t);g.lineTo(x,t-h*.12);g.lineTo(x+h*(.12-i*.03),t);g.fill();g.fillStyle='#3f5246'}g.fillStyle='#4a3a30';g.fillRect(x-4,y-h*.25,8,h*.25)})}
+function moundN(g){g.fillStyle='#e9edf2';g.beginPath();g.moveTo(0,H);g.quadraticCurveTo(W*.18,H*.82,W*.38,H*.96);g.lineTo(W*.38,H);g.fill();g.beginPath();g.moveTo(W*.7,H);g.quadraticCurveTo(W*.86,H*.84,W,H*.88);g.lineTo(W,H);g.fill();
+ g.fillStyle='#d5dde6';g.beginPath();g.moveTo(W*.04,H);g.quadraticCurveTo(W*.18,H*.9,W*.34,H);g.fill()}
+/* rue de nuit */
+function skyR(g){g.fillStyle=grad(g,0,HZ,['#0f1430','#232a4f','#3a3760']);g.fillRect(0,0,W,HZ);g.fillStyle=grad(g,HZ,H,['#2a2a35','#1b1c24']);g.fillRect(0,HZ,W,H-HZ);
+ g.fillStyle='rgba(255,190,120,.10)';g.fillRect(W*.3,HZ+30,W*.4,H-HZ)}
+function buildR(g){const y=gy(40),p=px(40);[[0,.14,22],[.13,.12,30],[.24,.16,18],[.62,.15,26],[.76,.12,34],[.88,.14,20]].forEach(([a,w,hm],j)=>{const x=W*a,ww=W*w,h=hm*p;g.fillStyle=j%2?'#1d2138':'#262a44';g.fillRect(x,y-h,ww,h);
+ g.fillStyle='#f2c879';for(let r=0;r<hm/3;r++)for(let c=0;c<4;c++)if((r*7+c*3+j)%3)g.fillRect(x+ww*(.1+c*.22),y-h+8+r*3*p,ww*.12,p*1.2)})}
+function signsR(g){const y=gy(12),p=px(12);[[.33,'#ff7aa8',4.2],[.41,'#7ad1ff',3.4],[.6,'#ffd36b',3.8],[.68,'#9cf0b8',3]].forEach(([q,c,hm])=>{const x=W*q,h=hm*p;g.fillStyle=c;rr(g,x,y-h-1.2*p,.7*p,h,6);g.fillStyle='rgba(20,20,30,.55)';for(let i=0;i<4;i++)g.fillRect(x+.18*p,y-h-1.2*p+.4*p+i*h/4.4,.34*p,h/9)})}
+function lanternsR(g){const y=gy(4.5),p=px(4.5),top=y-2.6*p;g.strokeStyle='#3a2e2a';g.lineWidth=3;g.beginPath();g.moveTo(0,top-20);g.quadraticCurveTo(W/2,top+30,W,top-20);g.stroke();
+ for(let i=0;i<7;i++){const x=W*(.07+i*.143),yy=top-20+Math.sin(i/6*Math.PI)*45;g.fillStyle='#e8553f';g.beginPath();g.ellipse(x,yy+28,.24*p,.32*p,0,0,7);g.fill();g.fillStyle='#ffb07a';g.beginPath();g.ellipse(x,yy+28,.12*p,.22*p,0,0,7);g.fill();g.fillStyle='#2b2220';g.fillRect(x-.12*p,yy+28-.36*p,.24*p,.06*p);g.fillRect(x-.12*p,yy+28+.3*p,.24*p,.06*p)}}
+/* cascade */
+function skyC(g){g.fillStyle=grad(g,0,HZ,['#6f8a70','#93a88f','#b7c4ad']);g.fillRect(0,0,W,HZ);g.fillStyle=grad(g,HZ,H,['#5d6f52','#3f4d38']);g.fillRect(0,HZ,W,H-HZ)}
+function forestC(g){const y=gy(30),p=px(30);for(let i=0;i<16;i++){const x=W*i/15,h=(9+(i*7)%6)*p;g.fillStyle=i%2?'#3f5a43':'#4b6a4e';g.beginPath();g.ellipse(x,y-h*.6,h*.32,h*.5,0,0,7);g.fill();g.fillStyle='#3a3029';g.fillRect(x-3,y-h*.2,6,h*.2)}}
+let WSMEAR=0;
+function waterC(g){const y=gy(8),p=px(8),x0=W*.4,w=W*.2,top=y-6.2*p;g.fillStyle='#6d6a60';g.fillRect(x0-.15*w,top-12,w*1.3,y-top+12);g.fillStyle='#5a5850';rr(g,x0-.5*w,top-30,w*.45,y-top+30,16);rr(g,x0+1.05*w,top-24,w*.45,y-top+24,16);
+ const n=WSMEAR>2?Math.min(24,Math.round(WSMEAR/3)):1;
+ for(let k=0;k<n;k++){g.globalAlpha=n>1?(1/(k+1)*.95+.05):1;const dy=n>1?(k/(n-1)-.5)*WSMEAR:0;
+  for(let i=0;i<13;i++){const xx=x0+w*(i/12),seg=40+((i*37)%50);g.fillStyle=i%3?'#e8f1f4':'#b9d3dd';for(let yy=top+((i*23)%60);yy<y;yy+=seg+30)g.fillRect(xx-3,yy+dy,6,seg)}}
+ g.globalAlpha=1;g.fillStyle='rgba(235,244,247,.85)';g.beginPath();g.ellipse(x0+w/2,y,w*.8,.35*p,0,0,7);g.fill()}
+function rocksC(g){const y=gy(4),p=px(4);[[.12,1.4,1],[.32,.9,.7],[.75,1.6,1.1],[.92,1,.8]].forEach(([q,wm,hm])=>{const x=W*q;g.fillStyle='#7c7a72';g.beginPath();g.ellipse(x,y-hm*p*.45,wm*p,hm*p*.5,0,Math.PI,0);g.fill();g.fillStyle='#6c8a4e';g.beginPath();g.ellipse(x,y-hm*p*.88,wm*p*.7,hm*p*.14,0,Math.PI,0);g.fill()})}
+function fernC(g){grassG(g,'#355a35','#4f7a45',false)}
+/* intérieur */
+function outI(g){g.fillStyle=grad(g,0,H,['#dbe8d6','#c3d8bd','#a7c29c']);g.fillRect(0,0,W,H)}
+function wallI(g){g.fillStyle='#d9cbb5';g.fillRect(0,0,W,H);g.fillStyle=grad(g,gy(5),H,['#9c7a5c','#7c5e45']);g.fillRect(0,gy(5),W,H);g.clearRect(W*.52,H*.12,W*.34,H*.42);
+ g.fillStyle='#5a4636';for(let i=0;i<=4;i++)g.fillRect(W*.52+i*W*.085-3,H*.12,6,H*.42);for(let j=0;j<=3;j++)g.fillRect(W*.52,H*.12+j*H*.14-3,W*.34,6);
+ g.fillStyle='#b9a688';g.fillRect(0,gy(5)-8,W,8)}
+function lampI(g){const x=W*.24,p=px(3),y=gy(3)-1.9*p;g.strokeStyle='#4a3a2e';g.lineWidth=3;g.beginPath();g.moveTo(x,0);g.lineTo(x,y-.35*p);g.stroke();g.fillStyle='#fbe3b4';g.beginPath();g.ellipse(x,y,.32*p,.38*p,0,0,7);g.fill();g.fillStyle='#e7c48a';g.fillRect(x-.25*p,y-.05*p,.5*p,.04*p)}
+function tableI(g){const y=H*.86;g.fillStyle='#6d4b33';rr(g,-20,y,W+40,H-y+20,10);g.fillStyle='#f3efe7';g.beginPath();g.ellipse(W*.3,y+30,120,30,0,0,7);g.fill();g.fillStyle='#e8a06a';g.beginPath();g.ellipse(W*.3,y+22,70,18,0,0,7);g.fill();
+ g.fillStyle='#4f6b5a';rr(g,W*.72,y-70,90,90,14);g.fillStyle='#9fbf8a';g.fillRect(W*.72+10,y-62,70,10)}
+/* contre-jour */
+function skyB(g){g.fillStyle=grad(g,0,HZ,['#e7a37a','#f6c79a','#fde4c2']);g.fillRect(0,0,W,HZ);g.fillStyle='#fff4dc';g.beginPath();g.arc(W*.5,HZ-30,60,0,7);g.fill();g.fillStyle='rgba(255,236,200,.6)';g.beginPath();g.arc(W*.5,HZ-30,110,0,7);g.fill()}
+function seaB(g){g.fillStyle=grad(g,HZ,H,['#d9a07c','#c98d6c','#e7c7a0']);g.fillRect(0,HZ,W,H-HZ);g.fillStyle='#ffe9c4';for(let i=0;i<9;i++)g.fillRect(W*.5-60+((i*29)%120)-40,HZ+8+i*14,80-(i*5),4)}
+function duneB(g){g.fillStyle='#6b5a46';g.beginPath();g.moveTo(0,H);g.quadraticCurveTo(W*.15,H*.84,W*.32,H);g.fill();g.beginPath();g.moveTo(W*.74,H);g.quadraticCurveTo(W*.9,H*.82,W,H*.9);g.lineTo(W,H);g.fill();grassG(g,'#5b4a38','#6f5c45',false)}
+const SCN={
+ garden:{n:'Jardin japonais',lp:'gold',mb:0,sr:0,L:[[1e5,skyG],[3000,g=>mountG(g)],[28,templeG],[10,g=>treesG(g)],[4.5,lanternG],[.7,g=>grassG(g)]]},
+ snow:{n:'Neige',lp:'sun',li:2,mb:1.3,sr:0,L:[[1e5,skyN],[3000,g=>mountG(g,1)],[14,toriiN],[7,pinesN],[.8,moundN]]},
+ night:{n:'Rue de nuit',lp:'night',mb:-1,sr:0,L:[[1e5,skyR],[40,buildR,.3],[12,signsR,1.8],[4.5,lanternsR,1.5]]},
+ falls:{n:'Cascade',lp:'shade',mb:0,sr:0,L:[[1e5,skyC],[30,forestC],[8,waterC,.6,'water'],[4,rocksC],[.8,fernC]]},
+ inside:{n:'Intérieur',lp:'inb',mb:.6,sr:0,L:[[1e5,outI,2.2],[5,wallI],[3,lampI,1.4],[.9,tableI]]},
+ back:{n:'Contre-jour',lp:'gold',li:2,mb:1.3,sr:-1.2,L:[[1e5,skyB,2],[300,seaB,1.2],[.9,duneB,-.6]]}};
+/* le sujet : personne ou chien, taille et position au sol selon la distance ; traînée = déplacement pendant la pose */
 function personShape(g,x,y,k){g.save();g.translate(x,y);g.scale(k,k);
  g.fillStyle='#b98f86';g.beginPath();g.moveTo(-95,0);g.quadraticCurveTo(-92,-300,0,-330);g.quadraticCurveTo(92,-300,95,0);g.fill();
  g.fillStyle='#e3c2ad';g.beginPath();g.ellipse(0,-400,58,70,0,0,7);g.fill();g.fillStyle='#2f2826';g.beginPath();g.ellipse(0,-425,64,58,0,Math.PI,0);g.lineTo(64,-360);g.quadraticCurveTo(50,-410,0,-420);g.quadraticCurveTo(-50,-410,-64,-360);g.fill();
  g.fillStyle='#e7e1d6';g.fillRect(-40,-332,80,14);g.restore()}
-/* le sujet : taille et position au sol selon sa distance ; traînée = déplacement pendant la pose */
-function drawPerson(d,cx,smear){const g=PL.g;g.clearRect(0,0,W,H);const k=2/d,y=HZ+KG/d,x=W*cx;
- if(smear<1.5){personShape(g,x,y,k);return}
- const n=Math.min(28,Math.max(6,Math.round(smear/4)));
- for(let i=0;i<n;i++){g.globalAlpha=1/(i+1)*.98+.02;personShape(g,x-smear/2+smear*i/(n-1),y,k)}g.globalAlpha=1}
-function grass(g){for(let i=0;i<70;i++){const x=(i*97)%W,h=60+((i*53)%90);g.strokeStyle=i%3?'#4f5d48':'#65745d';g.lineWidth=5;g.beginPath();g.moveTo(x,H+5);g.quadraticCurveTo(x+12,H-h*.6,x+(i%2?28:-20),H-h);g.stroke()}
- [[.08,.88],[.3,.92],[.86,.86],[.95,.93]].forEach(([p,q])=>{g.fillStyle='#e9c9c0';g.beginPath();g.arc(W*p,H*q,14,0,7);g.fill();g.fillStyle='#f3e4b8';g.beginPath();g.arc(W*p,H*q,5,0,7);g.fill()})}
-/* textures de bruit et de grain, générées une fois */
+function dogShape(g,x,y,s,big){g.save();g.translate(x,y);g.scale(s,s); /* 100 unités = hauteur du chien */
+ const c=big?'#c08a55':'#d9c3a0',d=big?'#8a5f38':'#a88a66';g.fillStyle=c;g.beginPath();g.ellipse(0,-58,62,26,0,0,7);g.fill();
+ g.fillStyle=d;[-42,-26,24,40].forEach(lx=>g.fillRect(lx-6,-40,12,40));g.fillStyle=c;g.beginPath();g.ellipse(58,-86,24,22,0,0,7);g.fill();g.beginPath();g.ellipse(76,-80,14,10,0,0,7);g.fill();
+ g.fillStyle=d;g.beginPath();g.ellipse(48,-102,8,16,-.4,0,7);g.fill();g.strokeStyle=c;g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(-58,-66);g.quadraticCurveTo(-82,-90,-76,-104);g.stroke();
+ g.fillStyle='#2b2422';g.beginPath();g.arc(86,-82,3.5,0,7);g.fill();g.beginPath();g.arc(62,-90,3,0,7);g.fill();g.restore()}
+const SUBH={person:1.65,dogS:.3,dogL:.65};
+function drawSubject(g,type,d,cx,smear){g.clearRect(0,0,W,H);if(type==='none')return;const y=gy(d),x=W*cx;
+ const one=xx=>{if(type==='person')personShape(g,xx,y,px(d)*1.65/470);else dogShape(g,xx,y,SUBH[type]*px(d)/100,type==='dogL')};
+ if(smear<1.5){one(x);return}
+ const n=Math.min(28,Math.max(6,Math.round(smear/4)));for(let i=0;i<n;i++){g.globalAlpha=1/(i+1)*.98+.02;one(x-smear/2+smear*i/(n-1))}g.globalAlpha=1}
+/* textures de bruit et de grain */
 function tex(n,blob){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);
  for(let i=0;i<n*n;i++){const v=128+(Math.random()-.5)*255;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}g.putImageData(im,0,0);
  if(blob){const c2=document.createElement('canvas');c2.width=c2.height=n;const g2=c2.getContext('2d');g2.filter='blur(0.8px)';g2.drawImage(c,0,0);return c2.toDataURL()}return c.toDataURL()}
-try{$('noise').style.backgroundImage=`url(${tex(160)})`;const gt=tex(160,1);$('grain').dataset.t=gt;$('grain').style.backgroundImage=`url(${gt})`}catch(x){}
+try{$('noise').style.backgroundImage=`url(${tex(160)})`;$('grain').style.backgroundImage=`url(${tex(160,1)})`}catch(x){}
 
 /* ---------- valeurs réelles du X100VI ---------- */
 const AP=[2,2.2,2.5,2.8,3.2,3.6,4,4.5,5,5.6,6.4,7.1,8,9,10,11,13,14,16];
@@ -401,6 +499,8 @@ const SPD=[30,25,20,15,13,10,8,6,5,4,3,2.5,2,1.6,1.3,1,.8,.6,.5,.4,.3,1/4,1/5,1/
 const ISOS=[64,80,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,25600,51200];
 const ISO_EXT=v=>v<125||v>12800;
 const FMT={'6K':{n:'6.2K',fps:[24,25,30],crop:1.23},'4K':{n:'4K',fps:[24,25,30,50,60],crop:1},'FHD':{n:'Full HD',fps:[24,25,30,50,60],crop:1},'HS':{n:'Haute vitesse',fps:[120,240],crop:1.23}};
+const DRREQ={100:0,200:250,400:500};
+const GN=4.4; /* nombre guide du flash intégré (ISO 100, m) */
 const LIGHTS=[
  {id:'sun',n:'Plein soleil',ev:15,k:5500},
  {id:'haze',n:'Soleil voilé',ev:14,k:6000,m:['#e6e3dc',.25,'multiply']},
@@ -408,82 +508,103 @@ const LIGHTS=[
  {id:'shade',n:'À l\'ombre',ev:12,k:7500,m:['#b7c1cc',.35,'multiply']},
  {id:'gold',n:'Heure dorée',ev:12,k:3500,m:['#ff9d4d',.45,'soft-light']},
  {id:'blue',n:'Heure bleue',ev:9,k:9000,m:['#5b6fa8',.5,'multiply']},
- {id:'inb',n:'Intérieur clair',ev:8,k:3200,m:['#d6bfa2',.4,'multiply'],ind:1},
- {id:'ind',n:'Intérieur sombre',ev:5,k:3000,m:['#8a7560',.55,'multiply'],ind:1},
- {id:'night',n:'Ville de nuit',ev:5,k:3500,m:['#3c4466',.6,'multiply'],ind:1},
- {id:'dark',n:'Nuit noire',ev:2,k:2700,m:['#262a44',.72,'multiply'],ind:1}];
+ {id:'inb',n:'Intérieur clair',ev:8,k:3200,m:['#d6bfa2',.35,'multiply'],ind:1},
+ {id:'ind',n:'Intérieur sombre',ev:5,k:3000,m:['#8a7560',.5,'multiply'],ind:1},
+ {id:'night',n:'Ville de nuit',ev:5,k:3500,m:['#3c4466',.35,'multiply'],ind:1},
+ {id:'dark',n:'Nuit noire',ev:2,k:2700,m:['#262a44',.6,'multiply'],ind:1}];
 /* simulations de film : approximations visuelles (les algorithmes de Fujifilm ne sont pas publics) */
 const FILMS=[
- {id:'provia',n:'PROVIA',f:''},
- {id:'velvia',n:'Velvia',f:'saturate(1.45) contrast(1.12)'},
- {id:'astia',n:'ASTIA',f:'saturate(1.12) contrast(.96) brightness(1.02)'},
- {id:'cc',n:'Classic Chrome',f:'saturate(.72) contrast(1.1)',t:['#5f7f86',.14]},
- {id:'reala',n:'REALA ACE',f:'saturate(1.05) contrast(1.04)'},
- {id:'phi',n:'PRO Neg. Hi',f:'saturate(.95) contrast(1.08)'},
- {id:'pstd',n:'PRO Neg. Std',f:'saturate(.88) contrast(.94)'},
- {id:'cneg',n:'Classic Neg.',f:'saturate(.85) contrast(1.18)',t:['#4f8a86',.16]},
- {id:'nneg',n:'Nostalgic Neg.',f:'saturate(.92) contrast(.98) sepia(.12)',t:['#d9913e',.18]},
- {id:'eterna',n:'ETERNA',f:'saturate(.68) contrast(.86)',t:['#5d7f7a',.1]},
- {id:'ebb',n:'ETERNA Bleach Bypass',f:'saturate(.32) contrast(1.28)'},
- {id:'acros',n:'ACROS',f:'grayscale(1) contrast(1.18)'},
- {id:'mono',n:'Monochrome',f:'grayscale(1)'},
- {id:'sepia',n:'Sépia',f:'sepia(.85) contrast(.98)'}];
+ {id:'provia',n:'PROVIA',f:''},{id:'velvia',n:'Velvia',f:'saturate(1.45) contrast(1.12)'},{id:'astia',n:'ASTIA',f:'saturate(1.12) contrast(.96) brightness(1.02)'},
+ {id:'cc',n:'Classic Chrome',f:'saturate(.72) contrast(1.1)',t:['#5f7f86',.14]},{id:'reala',n:'REALA ACE',f:'saturate(1.05) contrast(1.04)'},
+ {id:'phi',n:'PRO Neg. Hi',f:'saturate(.95) contrast(1.08)'},{id:'pstd',n:'PRO Neg. Std',f:'saturate(.88) contrast(.94)'},
+ {id:'cneg',n:'Classic Neg.',f:'saturate(.85) contrast(1.18)',t:['#4f8a86',.16]},{id:'nneg',n:'Nostalgic Neg.',f:'saturate(.92) contrast(.98) sepia(.12)',t:['#d9913e',.18]},
+ {id:'eterna',n:'ETERNA',f:'saturate(.68) contrast(.86)',t:['#5d7f7a',.1]},{id:'ebb',n:'ETERNA Bleach Bypass',f:'saturate(.32) contrast(1.28)'},
+ {id:'acros',n:'ACROS',f:'grayscale(1) contrast(1.18)'},{id:'mono',n:'Monochrome',f:'grayscale(1)'},{id:'sepia',n:'Sépia',f:'sepia(.85) contrast(.98)'}];
+const FILT={none:{n:'Aucun',st:0},cpl:{n:'Polarisant',st:1.5},nd6:{n:'ND 6 IL',st:6},nd10:{n:'ND 10 IL',st:10},mist:{n:'Black Mist 1/8',st:0}};
+const LOGFX={flog:'contrast(.62) saturate(.5) brightness(1.12)',flog2:'contrast(.52) saturate(.45) brightness(1.18)'};
 
-/* ---------- état du simulateur ---------- */
-const DEF={v:2,kind:'photo',mode:'A',ai:0,ti:45,ii:3,isoAuto:false,ec:0,nd:false,shut:'M',f:23,sd:2,fd:2,lp:'gold',li:0,mv:0,hold:'hand',ibis:true,film:'provia',wb:'auto',kel:5500,gr:0,grs:'s',vfmt:'4K',fps:24,zoom:false};
+/* ---------- état ---------- */
+const DEF={v:3,scene:'garden',subj:'person',kind:'photo',mode:'A',ai:0,ti:45,ii:3,isoAuto:false,ec:0,meter:'multi',dr:'100',nd:false,flash:false,shut:'M',f:23,tc:1,same:false,sd:2,fd:2,filt:'none',lp:'gold',li:0,mv:0,hold:'hand',ibis:true,film:'provia',wb:'auto',kel:5500,cc:0,gr:0,grs:'s',vfmt:'4K',fps:24,logp:'std',lut:false,zoom:false};
 let st={...DEF};
-const COC=0.02; /* cercle de confusion APS-C (mm) */
-const lensName=f=>f<20?'WCL · 28 mm':f>30?'TCL · 50 mm':'Natif · 35 mm';
-const eqF=f=>Math.round(f*1.5217);
+const COC=0.02;
+const eqF=(f,tc=1)=>Math.round(f*1.5217*tc);
+const lensName=(f,tc=1)=>(f<20?'WCL · 28 mm':f>30?'TCL · 50 mm':'Natif · 35 mm')+(tc>1?' · TC '+eqF(f,tc)+' mm':'');
 const dTxt=d=>!isFinite(d)||d>999?'∞':d<1?Math.round(d*100)+' cm':(d<10?d.toFixed(1):Math.round(d)).toString().replace('.',',')+' m';
 const sTxt=t=>t>=.3?(Math.round(t*10)/10).toString().replace('.',',')+' s':'1/'+Math.round(1/t);
-const evTxt=v=>(v>0?'+':v<0?'−':'±')+(Math.abs(v)<.05?'0':(Math.round(Math.abs(v)*3)/3).toFixed(1).replace('.0','').replace('.',','));
+const evTxt=v=>(v>0.05?'+':v<-0.05?'−':'±')+(Math.abs(v)<.05?'0':(Math.round(Math.abs(v)*3)/3).toFixed(1).replace('.0','').replace('.',','));
 const near3=(arr,x,lo=0,hi=arr.length-1)=>{let b=lo;for(let i=lo;i<=hi;i++)if(Math.abs(Math.log2(arr[i]/x))<Math.abs(Math.log2(arr[b]/x)))b=i;return b};
 const posD=(d,a=.3,b=30)=>Math.round(Math.log(d/a)/Math.log(b/a)*100);
 const fromPos=(p,a=.3,b=30)=>+(a*Math.pow(b/a,p/100)).toFixed(2);
+const nativeOnly=()=>st.f===23;
 
-/* calcul : renvoie tout ce qu'il faut afficher */
+/* calcul de tout ce qu'on affiche */
 function compute(){
- const s=st,L=LIGHTS.find(x=>x.id===s.lp),ev=L.ev+s.li/2,nd=s.nd?4:0,vid=s.kind==='video';
- const fmt=FMT[s.vfmt];
- /* bornes de vitesse : mécanique 1/4000, électronique 1/32000 ; vidéo : pas plus lent que 1/cadence, pas plus rapide que 1/8000 */
+ const s=st,S=SCN[s.scene],L=LIGHTS.find(x=>x.id===s.lp),vid=s.kind==='video',fmt=FMT[s.vfmt];
+ const ev=L.ev+s.li/2,filtSt=nativeOnly()?FILT[s.filt].st:0,nd=(s.nd?4:0)+filtSt;
+ const subjOn=s.subj!=='none';
+ const mb=s.meter==='spot'&&subjOn?S.sr:S.mb; /* biais de la cellule : une scène claire fait sous-exposer */
  let tLo=s.shut==='E'&&!vid?SPD.length-1:SPD.indexOf(1/4000),tHi=0;
  if(vid){tHi=SPD.findIndex(t=>t<=1/s.fps*1.02);tLo=SPD.indexOf(1/8000)}
- const isoLo=vid?3:0,isoHi=vid?ISOS.indexOf(25600):ISOS.length-1;
+ let drSel=s.dr==='auto'?null:+s.dr;
+ const drMin=drSel?DRREQ[drSel]:0;
+ const isoLo=Math.max(vid?3:0,ISOS.indexOf(Math.max(ISOS[vid?3:0],drMin))),isoHi=vid?ISOS.indexOf(25600):ISOS.length-1;
  let ai=s.ai,ti=Math.min(Math.max(s.ti,tHi),tLo),ii=Math.min(Math.max(s.ii,isoLo),isoHi),autoA=false,autoT=false;
- const target=(s.mode==='M'&&!s.isoAuto)?null:s.ec;
- const expo=(N,t,iso)=>Math.log2(t*iso/100*Math.pow(2,ev)/(N*N))-nd; /* + = trop clair */
- const tMinAuto=vid?1/s.fps:1/Math.max(60,eqF(s.f)*2);
+ const tgt=((s.mode==='M'&&!s.isoAuto)?0:s.ec)-mb;
+ const raw=(N,t,iso)=>Math.log2(t*iso/100*Math.pow(2,ev)/(N*N))-nd;
+ const tMinAuto=vid?1/s.fps:1/Math.max(60,eqF(s.f,s.tc)*2);
+ const isoStart=Math.max(3,isoLo);
  if(s.mode==='A'){autoT=true;
-  const solveT=iso=>AP[ai]**2*Math.pow(2,target+nd)/(iso/100*Math.pow(2,ev));
-  if(s.isoAuto){ii=3;while(solveT(ISOS[ii])>tMinAuto&&ISOS[ii]<6400&&ii<isoHi)ii++}
+  const solveT=iso=>AP[ai]**2*Math.pow(2,tgt+nd)/(iso/100*Math.pow(2,ev));
+  if(s.isoAuto){ii=isoStart;while(solveT(ISOS[ii])>tMinAuto&&ISOS[ii]<6400&&ii<isoHi)ii++}
   ti=near3(SPD,solveT(ISOS[ii]),tHi,tLo);
  }else if(s.mode==='S'){autoA=true;
-  const solveN=iso=>Math.sqrt(SPD[ti]*iso/100*Math.pow(2,ev)/Math.pow(2,target+nd));
-  if(s.isoAuto){ii=3;while(solveN(ISOS[ii])<2&&ISOS[ii]<6400&&ii<isoHi)ii++}
+  const solveN=iso=>Math.sqrt(SPD[ti]*iso/100*Math.pow(2,ev)/Math.pow(2,tgt+nd));
+  if(s.isoAuto){ii=isoStart;while(solveN(ISOS[ii])<2&&ISOS[ii]<6400&&ii<isoHi)ii++}
   ai=near3(AP,solveN(ISOS[ii]));
- }else if(s.isoAuto){ /* M + ISO Auto : l'ISO suit la correction */
-  const iso=AP[ai]**2*Math.pow(2,target+nd)/(SPD[ti]*Math.pow(2,ev))*100;ii=near3(ISOS,Math.min(Math.max(iso,125),6400),3,isoHi);
- }
- const N=AP[ai],t=SPD[ti],iso=ISOS[ii],off=expo(N,t,iso);
- /* profondeur de champ (formules de l'optique géométrique) */
- const f=s.f,fm=f/1000,S1=s.fd;
- const Hf=(f*f)/(N*COC)/1000+fm; /* hyperfocale en m */
- const dn=S1*(Hf-fm)/(Hf+S1-2*fm), df=S1>=Hf?Infinity:S1*(Hf-fm)/(Hf-S1);
- /* bougé : limite prudente 1/(2 × focale équivalente), ×16 avec la stabilisation (4 IL sur les 6 annoncés) */
- const tSafe=1/(2*eqF(f))*(s.ibis?16:1);
+ }else if(s.isoAuto){const iso=AP[ai]**2*Math.pow(2,tgt+nd)/(SPD[ti]*Math.pow(2,ev))*100;ii=near3(ISOS,Math.min(Math.max(iso,ISOS[isoStart]),6400),isoStart,isoHi)}
+ const N=AP[ai],t=SPD[ti],iso=ISOS[ii],r=raw(N,t,iso),meter=r+mb;
+ /* plage dynamique : Auto choisit 200 % si des hautes lumières dépassent */
+ const maxRel=Math.max(...S.L.map(l=>l[2]||0),subjOn?S.sr:0);
+ let dr=drSel||((r+maxRel>.7&&iso>=250)?200:100);
+ if(iso<DRREQ[dr])dr=100;
+ const drSt={100:0,200:1,400:2}[dr];
+ const disp=v=>v>0?Math.max(v*.35,v-drSt):v;
+ const lay=S.L.map(l=>({d:l[0],rel:l[2]||0,e:disp(r+(l[2]||0))}));
+ /* flash : mesure TTL, portée = nombre guide × √(ISO/100) / ouverture */
+ const flashOk=!vid&&s.shut!=='E'&&subjOn;
+ const reach=GN*Math.sqrt(iso/100)/N;
+ let subjE=disp(r+S.sr),flashSt=null;
+ if(s.flash&&flashOk){flashSt=Math.min(0,2*Math.log2(reach/s.sd));const fl=flashSt-(subjE>-1?1:0);subjE=Math.log2(Math.pow(2,subjE)+Math.pow(2,fl))}
+ /* profondeur de champ */
+ const f=s.f,fm=f/1000,S1=s.fd,coc=COC/s.tc;
+ const Hf=(f*f)/(N*coc)/1000+fm;
+ const dn=S1*(Hf-fm)/(Hf+S1-2*fm),df=S1>=Hf?Infinity:S1*(Hf-fm)/(Hf-S1);
+ const tSafe=1/(2*eqF(f,s.tc))*(s.ibis?16:1);
  const shake=s.hold==='hand'&&t>tSafe?Math.min(6,Math.log2(t/tSafe)*1.2+.6):0;
- const warns=[];
- if(off>.6)warns.push('Surexposé '+evTxt(off)+' IL');else if(off<-.6)warns.push('Sous-exposé '+evTxt(off)+' IL');
- if(shake)warns.push('Risque de flou de bougé');
- if(N>=11)warns.push('Diffraction possible');
- if(s.mv>0&&t*s.mv/s.sd*1000>3&&!vid)warns.push('Sujet flou (mouvement)');
- if(ISO_EXT(iso))warns.push('ISO étendu');
- if(s.mode!=='M'&&s.isoAuto&&iso>=6400&&off<-.6)warns.push('ISO Auto au maximum');
- if(vid&&L.ind&&Math.abs(1/t-50)>1&&Math.abs(1/t-100)>1)warns.push('Scintillement possible (50 Hz)');
+ const w=[];
+ if(meter>.6)w.push('Surexposé '+evTxt(meter)+' IL');else if(meter<-.6)w.push('Sous-exposé '+evTxt(meter)+' IL');
+ if(s.scene==='snow'&&r<-.7)w.push('Neige grise : corrige +1 à +2');
+ if(subjOn&&subjE<-1.5)w.push('Sujet trop sombre');
+ if(lay.some(l=>l.rel>0&&l.e>1.6))w.push('Hautes lumières brûlées');
+ if(shake)w.push('Risque de flou de bougé');
+ if(N>=11)w.push('Diffraction possible');
+ if(subjOn&&s.mv>0&&!vid&&t*s.mv*px(s.sd)>6)w.push('Sujet flou (mouvement)');
+ if(ISO_EXT(iso))w.push('ISO étendu');
+ if(s.mode!=='M'&&s.isoAuto&&iso>=6400&&meter<-.6)w.push('ISO Auto au maximum');
+ if(vid&&L.ind&&Math.abs(1/t-50)>1&&Math.abs(1/t-100)>1)w.push('Scintillement possible (50 Hz)');
+ if(s.flash&&flashOk&&flashSt<-1)w.push('Sujet hors de portée du flash');
  const ideal180=vid?(s.fps<=30?(s.fps<=25?50:60):s.fps>=120?(s.fps===120?250:500):s.fps*2):0;
- return {L,ev,N,t,iso,ai,ti,ii,off,autoA,autoT,Hf,dn,df,shake,warns,tLo,tHi,isoLo,isoHi,vid,fmt,ideal180};
+ return {S,L,ev,N,t,iso,ai,ti,ii,raw:r,meter,dr,lay,subjE,flashOk,reach,autoA,autoT,Hf,dn,df,shake,warns:w,tLo,tHi,isoLo,isoHi,vid,fmt,ideal180,mb};
 }
+
+/* ---------- construction d'une scène ---------- */
+const scene=$('scene');
+const SUBJ={el:document.createElement('canvas')};SUBJ.el.width=W;SUBJ.el.height=H;SUBJ.g=SUBJ.el.getContext('2d');
+let LYR=[],builtScene='';
+function buildScene(){if(builtScene===st.scene)return;builtScene=st.scene;LYR=SCN[st.scene].L.map(([d,fn,rel,kind])=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');fn(g);return {d,fn,rel:rel||0,kind,el:c,g,sm:null}});smalls()}
+const SM_W=96,SM_H=64;
+function small(c){const k=document.createElement('canvas');k.width=SM_W;k.height=SM_H;const g=k.getContext('2d');g.drawImage(c,0,0,SM_W,SM_H);return g.getImageData(0,0,SM_W,SM_H).data}
+function smalls(){LYR.forEach(l=>l.sm=small(l.el))}
 
 /* ---------- commandes ---------- */
 const ringA=$('ringA'),ringS=$('ringS'),ringI=$('ringI');
@@ -495,70 +616,90 @@ ringS.onclick=e=>{const b=e.target.closest('button');if(!b)return;st.ti=+b.datas
 ringI.onclick=e=>{const b=e.target.closest('button');if(!b)return;st.ii=+b.dataset.i;st.isoAuto=false;upd()};
 $('lp').innerHTML=LIGHTS.map(l=>`<button data-v="${l.id}">${l.n}</button>`).join('');
 $('fs').innerHTML=FILMS.map(l=>`<button data-v="${l.id}">${l.n}</button>`).join('');
+$('scn').innerHTML=Object.entries(SCN).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
+$('filt').innerHTML=Object.entries(FILT).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
 $('vfmt').innerHTML=Object.entries(FMT).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
-function segs(id,key,conv=String){$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[key]=conv(b.dataset.v);after(key);upd(true)}}
-function after(k){if(k==='vfmt'&&!FMT[st.vfmt].fps.includes(st.fps))st.fps=FMT[st.vfmt].fps[0];
- if(k==='kind'||k==='vfmt'||k==='fps'){if(st.kind==='video'){const c=compute();st.ti=near3(SPD,1/c.ideal180)}}
- if(k==='wb'&&st.wb==='K')st.kel=+$('kel').value}
+function segs(id,key,conv=String){$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const old=st[key];st[key]=conv(b.dataset.v);after(key,old);upd()}}
+function keepSize(oldEq){if(st.same&&st.subj!=='none'){const ne=eqF(st.f,st.tc),k=ne/oldEq,wasF=Math.abs(st.fd-st.sd)<.02;st.sd=Math.min(10,Math.max(.5,+(st.sd*k).toFixed(2)));if(wasF)st.fd=st.sd}}
+function after(k,old){
+ if(k==='vfmt'&&!FMT[st.vfmt].fps.includes(st.fps))st.fps=FMT[st.vfmt].fps[0];
+ if(k==='kind'||k==='vfmt'||k==='fps'){if(st.kind==='video'){const c=compute();st.ti=near3(SPD,1/c.ideal180);st.flash=false}}
+ if(k==='wb'&&st.wb==='K')st.kel=+$('kel').value;
+ if(k==='scene'){const S=SCN[st.scene];st.lp=S.lp;st.li=S.li||0}
+ if(k==='tc')keepSize(eqF(st.f,+old));
+}
 segs('kind','kind');segs('mode','mode');segs('shut','shut');segs('lp','lp');segs('mv','mv',Number);segs('hold','hold');segs('fs','film');segs('wb','wb');segs('gr','gr',Number);segs('grs','grs');segs('vfmt','vfmt');segs('vfps','fps',Number);
-$('lens').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.f=+b.dataset.f;if(st.f>30&&st.fd<.14)st.fd=.14;upd()};
+segs('meter','meter');segs('dr','dr');segs('scn','scene');segs('subj','subj');segs('filt','filt');segs('cc','cc',Number);segs('logp','logp');segs('tc','tc',Number);
+$('lens').onclick=e=>{const b=e.target.closest('button');if(!b)return;const oe=eqF(st.f,st.tc);st.f=+b.dataset.f;if(st.f!==23){st.tc=1;st.filt='none'}if(st.f>30&&st.fd<.14)st.fd=.14;keepSize(oe);upd()};
 const tg=(id,key)=>$(id).onclick=()=>{st[key]=!st[key];upd()};
-tg('isoAuto','isoAuto');tg('nd','nd');tg('ibis','ibis');tg('zoom','zoom');
+tg('isoAuto','isoAuto');tg('nd','nd');tg('ibis','ibis');tg('zoom','zoom');tg('flash','flash');tg('same','same');tg('lut','lut');
 $('ec').oninput=e=>{st.ec=+e.target.value/3;upd()};
 $('li').oninput=e=>{st.li=+e.target.value;upd()};
 $('kel').oninput=e=>{st.kel=+e.target.value;st.wb='K';upd()};
-$('sdist').oninput=e=>{const old=st.sd;st.sd=fromPos(+e.target.value,.5,10);if(Math.abs(st.fd-old)<.01)st.fd=st.sd;upd()};
+$('sdist').oninput=e=>{const old=st.sd;st.sd=fromPos(+e.target.value,.5,10);if(Math.abs(st.fd-old)<.02)st.fd=st.sd;upd()};
 $('focus').oninput=e=>{st.fd=Math.max(fromPos(+e.target.value),st.f>30?.14:.1);upd()};
 $('afS').onclick=()=>{st.fd=st.sd;upd()};
 $('afH').onclick=()=>{const c=compute();st.fd=+Math.min(30,c.Hf).toFixed(2);upd()};
+$('expOK').onclick=()=>{const c=compute();if(st.isoAuto)return;const ev=c.ev,nd=(st.nd?4:0)+(nativeOnly()?FILT[st.filt].st:0);
+ let t=c.N**2*Math.pow(2,-c.mb+nd)/(c.iso/100*Math.pow(2,ev));st.ti=near3(SPD,t,c.tHi,c.tLo);let c2=compute();
+ if(Math.abs(c2.meter)>.33){const iso=c.N**2*Math.pow(2,-c.mb+nd)/(SPD[st.ti]*Math.pow(2,ev))*100;st.ii=near3(ISOS,iso,c.isoLo,c.isoHi)}
+ upd();toast('Vitesse '+sTxt(cur.t)+' · ISO '+cur.iso)};
 $('stabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('stabs').children].forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on',g.id===b.dataset.g));if(b.dataset.g==='gE')requestAnimationFrame(()=>centerRings(false))};
-/* schéma de profondeur de champ : un appui ou un glissement règle la mise au point */
-const dsv=$('dofsvg');
-const DMIN=.3,DMAX=60;
+/* schéma de netteté */
+const dsv=$('dofsvg'),DMIN=.3,DMAX=60;
 const dx=(d,w)=>18+(w-30)*Math.min(1,Math.max(0,Math.log(d/DMIN)/Math.log(DMAX/DMIN)));
-function dofFromX(x,w){return +Math.max(.1,DMIN*Math.pow(DMAX/DMIN,(x-18)/(w-30))).toFixed(2)}
 let drag=false;
-const dofSet=e=>{const r=dsv.getBoundingClientRect();st.fd=Math.max(dofFromX(e.clientX-r.left,r.width),st.f>30?.14:.1);upd()};
+const dofSet=e=>{const r=dsv.getBoundingClientRect();st.fd=Math.max(+Math.max(.1,DMIN*Math.pow(DMAX/DMIN,(e.clientX-r.left-18)/(r.width-30))).toFixed(2),st.f>30?.14:.1);upd()};
 dsv.addEventListener('pointerdown',e=>{drag=true;dsv.setPointerCapture(e.pointerId);dofSet(e)});
 dsv.addEventListener('pointermove',e=>{if(drag)dofSet(e)});
 dsv.addEventListener('pointerup',()=>drag=false);
-
 function centerRings(smooth=true){[[ringA,cur.ai],[ringS,cur.ti],[ringI,cur.ii]].forEach(([r,i])=>{const b=r.children[i];if(!b||!r.clientWidth)return;const rb=b.getBoundingClientRect(),rr=r.getBoundingClientRect();r.scrollTo({left:r.scrollLeft+rb.left-rr.left-r.clientWidth/2+rb.width/2,behavior:smooth?'smooth':'auto'})})}
 
 /* ---------- rendu ---------- */
-let cur={},animX=.52,lastRing='';
+let cur={},animX=.52,lastRing='',grid=0,showHist=false;
+const bright=e=>Math.pow(2,e*.6);
 function upd(){
+ buildScene();
  const c=compute(),s=st;cur={...c,cfg:{...s}};
- const vid=c.vid;
- /* flou de profondeur : cercle de flou de chaque plan, à l'échelle de l'aperçu */
- const fm=s.f/1000,N=c.N,S1=s.fd,Wv=scene.clientWidth||400;
- PL.d=s.sd;
- const smear=s.mv*c.t/(s.sd*23.5/18.4)*W;
- drawPerson(s.sd,animX,Math.min(smear,W*.6));
- LAYERS.forEach(Ly=>{const S2=Ly.d,cc=(fm/N)*Math.abs(S2-S1)/S2*fm/(S1-fm);
-  const px=cc*1000/23.5*Wv*(18.4/s.f);Ly.el.style.filter=`blur(${Math.min(px/2+(c.shake*(18.4/s.f)),40).toFixed(2)}px)`});
+ const vid=c.vid,N=c.N,fm=s.f/1000,S1=s.fd,Wv=scene.clientWidth||400;
+ const subjOn=s.subj!=='none';
+ /* eau : traînée verticale selon la vitesse (environ 3 m/s) */
+ const wl=LYR.find(l=>l.kind==='water');if(wl){const nw=Math.min(300,3*c.t*px(8));if(Math.abs(nw-WSMEAR)>.5){WSMEAR=nw;wl.g.clearRect(0,0,W,H);wl.fn(wl.g);wl.sm=small(wl.el)}}
+ const smear=subjOn?s.mv*c.t*px(s.sd):0;
+ drawSubject(SUBJ.g,s.subj,s.sd,animX,Math.min(smear,W*.6));SUBJ.sm=small(SUBJ.el);
+ /* ordre : du plus loin au plus proche */
+ const all=[...LYR.map((l,i)=>({...l,e:c.lay[i].e,o:l})),{d:s.sd,el:SUBJ.el,e:c.subjE,sm:SUBJ.sm,subj:1}].sort((a,b)=>b.d-a.d);
+ all.forEach(l=>{scene.appendChild(l.el);
+  const cc=(fm/N)*Math.abs(l.d-S1)/l.d*fm/(S1-fm),pxb=cc*1000/23.5*Wv*(18.4/s.f);
+  const cpl=s.filt==='cpl'&&nativeOnly()&&l.d>=1e5?' saturate(1.35) brightness(.85)':'';
+  l.el.style.filter=`blur(${Math.min(pxb/2+(c.shake*(18.4/s.f)),40).toFixed(2)}px) brightness(${bright(l.e).toFixed(3)})${cpl}`;
+  l.b=bright(l.e)});
+ [...scene.children].forEach(ch=>{if(!all.some(l=>l.el===ch))ch.remove()});
  const crop=vid?(c.fmt.crop*(s.vfmt==='4K'&&s.fps>=50?1.14:1)):1;
- const z=s.f/18.4*crop*(s.zoom?2.2:1);
- scene.style.transformOrigin=s.zoom?`${animX*100}% ${Math.min(95,(HZ+KG/s.sd-200*2/s.sd)/H*100)}%`:'50% 55%';
+ const z=s.f/18.4*crop*s.tc*(s.zoom?2.2:1);
+ const sy=subjOn?Math.min(95,(gy(s.sd)-SUBH[s.subj]*.6*px(s.sd))/H*100):55;
+ scene.style.transformOrigin=s.zoom?`${animX*100}% ${sy}%`:'50% 55%';
  scene.style.transform=`scale(${z.toFixed(3)})`;
- /* exposition (stops) puis rendu couleur */
- $('expo').style.filter=Math.abs(c.off)>.05?`brightness(${Math.pow(2,c.off*.55).toFixed(3)})${c.off>1.2?' contrast('+(1-Math.min(.35,(c.off-1.2)*.15)).toFixed(2)+')':''}`:'';
- const F=FILMS.find(x=>x.id===s.film);$('look').style.filter=F.f;
+ /* rendu couleur */
+ const F=FILMS.find(x=>x.id===s.film),logOn=vid&&s.logp!=='std';
+ const ccf=['','saturate(1.06) contrast(1.03)','saturate(1.12) contrast(1.06)'][s.cc];
+ const mistF=s.filt==='mist'&&nativeOnly()?' contrast(.92)':'';
+ const cplF=s.filt==='cpl'&&nativeOnly()?' saturate(1.08)':'';
+ $('look').style.filter=(logOn?(s.lut?'':LOGFX[s.logp]):(F.f+' '+ccf))+mistF+cplF;
+ $('mist').style.cssText=mistF?'background:#fff;opacity:.1;mix-blend-mode:screen':'';
  const m=c.L.m;$('mood').style.cssText=m?`background:${m[0]};opacity:${m[1]};mix-blend-mode:${m[2]}`:'';
  const wbK=s.wb==='auto'?c.L.k+(5500-c.L.k)*.75:s.wb==='K'?s.kel:+s.wb;
- const mired=1e6/c.L.k-1e6/wbK; /* + : image plus chaude */
- const ft=F.t;
- $('tint').style.cssText=Math.abs(mired)>8||ft?`background:${Math.abs(mired)>8?(mired>0?'#ff9a3c':'#4f86ff'):ft[0]};opacity:${Math.abs(mired)>8?Math.min(.5,Math.abs(mired)/260).toFixed(2):ft[1]};mix-blend-mode:soft-light`:'';
- $('noise').style.opacity=Math.max(0,Math.min(.5,(Math.log2(c.iso/800))*.09+(c.off<-1?(-c.off-1)*.05:0))).toFixed(2);
+ const mired=1e6/c.L.k-1e6/wbK,ft=logOn?null:F.t,bw=!logOn&&['acros','mono','sepia'].includes(F.id);
+ $('tint').style.cssText=bw?'':Math.abs(mired)>8||ft?`background:${Math.abs(mired)>8?(mired>0?'#ff9a3c':'#4f86ff'):ft[0]};opacity:${Math.abs(mired)>8?Math.min(.5,Math.abs(mired)/260).toFixed(2):ft[1]};mix-blend-mode:soft-light`:'';
+ $('noise').style.opacity=Math.max(0,Math.min(.5,(Math.log2(c.iso/800))*.09+(c.raw<-1?(-c.raw-1)*.05:0))).toFixed(2);
  const gr=$('grain');gr.style.opacity=s.gr===0?0:s.gr===1?.18:.32;gr.style.backgroundSize=s.grs==='l'?'320px':'160px';
- if(F.id==='acros'||F.id==='mono'||F.id==='sepia'){$('tint').style.opacity=0}
  /* affichages */
- const ec=s.mode==='M'&&!s.isoAuto?'':` ${evTxt(s.ec)}`;
- $('evf').innerHTML=`<b>${vid?s.fps+'p':s.mode}</b><span>f/${c.N}</span><span>${sTxt(c.t)}</span><span>ISO ${c.iso}${s.isoAuto?' A':''}</span>${s.nd?'<span>ND</span>':''}<div class="scale">${[-3,-2,-1,0,1,2,3].map(v=>`<i class="${v?'':'z'}" style="left:${(v+3)/6*100}%"></i>`).join('')}<em style="left:${((Math.max(-3,Math.min(3,c.off))+3)/6*100).toFixed(1)}%"></em></div>`;
- $('chips').innerHTML=c.warns.map(w=>`<span>${w}</span>`).join('')+(vid&&Math.abs(c.t*c.ideal180-1)<.15?'<span class="info">Règle des 180° respectée</span>':'');
- $('fid').textContent=s.film==='provia'&&s.wb==='auto'?'Simulation physique':'Couleurs : approximation';
+ $('evf').innerHTML=`<b>${vid?s.fps+'p':s.mode}</b><span>f/${N}</span><span>${sTxt(c.t)}</span><span>ISO ${c.iso}${s.isoAuto?' A':''}</span>${s.nd?'<span>ND</span>':''}${s.flash&&c.flashOk?'<span>Flash</span>':''}<span>DR${c.dr}</span><div class="scale">${[-3,-2,-1,0,1,2,3].map(v=>`<i class="${v?'':'z'}" style="left:${(v+3)/6*100}%"></i>`).join('')}<em style="left:${((Math.max(-3,Math.min(3,c.meter))+3)/6*100).toFixed(1)}%"></em></div>`;
+ $('chips').innerHTML=c.warns.map(x=>`<span>${x}</span>`).join('')+(vid&&Math.abs(c.t*c.ideal180-1)<.15?'<span class="info">Règle des 180° respectée</span>':'');
+ const approx=s.film!=='provia'||s.wb!=='auto'||logOn||s.cc||s.filt==='mist'||s.filt==='cpl';
+ $('fid').textContent=approx?'Couleurs : approximation':'Simulation physique';
  $('zoom').innerHTML=svg(s.zoom?'zoomOut':'zoomIn');$('zoom').classList.toggle('on',s.zoom);
- $('apL').textContent='f/'+c.N+(c.autoA?' · auto':'');$('spL').textContent=sTxt(c.t)+(c.autoT?' · auto':'');$('isoL').textContent=c.iso+(s.isoAuto?' · auto':'');
+ $('apL').textContent='f/'+N+(c.autoA?' · auto':'');$('spL').textContent=sTxt(c.t)+(c.autoT?' · auto':'');$('isoL').textContent=c.iso+(s.isoAuto?' · auto':'');
  $('modeL').textContent={A:'Priorité ouverture',S:'Priorité vitesse',M:'Manuel'}[s.mode];
  ringA.classList.toggle('auto',c.autoA);ringS.classList.toggle('auto',c.autoT);ringI.classList.toggle('auto',s.isoAuto);
  [[ringA,c.ai],[ringS,c.ti],[ringI,c.ii]].forEach(([r,i])=>[...r.children].forEach((b,j)=>b.classList.toggle('on',j===i)));
@@ -566,86 +707,195 @@ function upd(){
  [...ringI.children].forEach((b,j)=>b.style.display=(j<c.isoLo||j>c.isoHi)?'none':'');
  const on=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
  on('kind',s.kind);on('mode',s.mode);on('shut',s.shut);on('lp',s.lp);on('mv',s.mv);on('hold',s.hold);on('fs',s.film);on('wb',s.wb);on('gr',s.gr);on('grs',s.grs);on('vfmt',s.vfmt);
+ on('meter',s.meter);on('dr',s.dr);on('scn',s.scene);on('subj',s.subj);on('filt',nativeOnly()?s.filt:'none');on('cc',s.cc);on('logp',s.logp);on('tc',s.tc);
+ [...$('dr').children].forEach(b=>b.disabled=b.dataset.v!=='auto'&&!s.isoAuto&&c.iso<DRREQ[b.dataset.v]);
+ $('drL').textContent=s.dr==='auto'?'Auto · '+c.dr+' %':'';
+ [...$('tc').children].forEach(b=>b.disabled=!nativeOnly()&&b.dataset.v!=='1');
+ [...$('filt').children].forEach(b=>b.disabled=!nativeOnly()&&b.dataset.v!=='none');
+ $('filtL').textContent=!nativeOnly()?'avec l\'objectif seul':s.filt!=='none'&&FILT[s.filt].st?'−'+FILT[s.filt].st.toString().replace('.',',')+' IL':'';
+ [...$('fs').children].forEach(b=>b.disabled=logOn);
  $('vfps').innerHTML=c.fmt.fps.map(v=>`<button data-v="${v}" class="${v===s.fps?'on':''}">${v}p</button>`).join('');
- $('vidbox').style.display=vid?'grid':'none';$('shutBox').style.display=vid?'none':'';
+ document.querySelectorAll('#sim .vonly').forEach(e=>e.style.display=vid?'':'none');
+ document.querySelectorAll('#sim .ponly').forEach(e=>e.style.display=vid?'none':'');
+ document.querySelectorAll('#sim .monly').forEach(e=>e.style.display=s.mode==='M'&&!s.isoAuto?'':'none');
  $('vfmtL').textContent=vid&&crop>1?'recadrage ×'+crop.toFixed(2).replace('.',','):'';
  $('fpsL').textContent=vid?(s.fps>=120?'ralenti ×'+(s.fps/30)+' · ':'')+'idéal 1/'+c.ideal180:'';
  $('ec').min=vid?-6:-9;$('ec').max=vid?6:9;if(vid)st.ec=Math.max(-2,Math.min(2,st.ec));$('ec').value=Math.round(st.ec*3);$('ecL').textContent=evTxt(st.ec)+' IL';
  $('ecBox').style.opacity=s.mode==='M'&&!s.isoAuto?.4:1;
- $('isoAuto').classList.toggle('on',s.isoAuto);$('nd').classList.toggle('on',s.nd);$('ibis').classList.toggle('on',s.ibis);
+ $('isoAuto').classList.toggle('on',s.isoAuto);$('nd').classList.toggle('on',s.nd);$('ibis').classList.toggle('on',s.ibis);$('same').classList.toggle('on',s.same);$('lut').classList.toggle('on',s.lut);
+ $('flash').classList.toggle('on',s.flash&&c.flashOk);$('flash').parentElement.classList.toggle('off',!c.flashOk);
+ $('flashS').textContent=c.flashOk?'Portée à f/'+N+', ISO '+c.iso+' : environ '+dTxt(Math.min(c.reach,99)):s.shut==='E'?'Indisponible avec l\'obturateur électronique':'Il faut un sujet';
  [...$('lens').children].forEach(b=>b.classList.toggle('on',+b.dataset.f===s.f));
  $('sdist').value=posD(s.sd,.5,10);$('sdL').textContent=dTxt(s.sd);$('focus').value=posD(s.fd);$('fdL').textContent=dTxt(s.fd);
+ $('sdist').disabled=!subjOn;
  $('lpL').textContent=c.L.n+' · '+c.L.k+' K';$('liL').textContent=(s.li>0?'+':s.li<0?'−':'±')+Math.abs(s.li/2).toString().replace('.',',')+' IL';
- $('fsL').textContent=s.film==='provia'?'':'approximation';
+ $('fsL').textContent=logOn?'remplacée par le profil Log':s.film==='provia'?'':'approximation';
  $('wbL').textContent=s.wb==='auto'?'Auto':s.wb==='K'?s.kel+' K':s.wb+' K';
  $('kel').value=s.wb==='K'?s.kel:wbK;
  const h=N<=2.8?'Zone nette réduite : l\'arrière-plan se détache.':N<=8?'Profondeur de champ intermédiaire.':N<=11?'Zone nette étendue.':'Zone nette très étendue, léger risque de diffraction.';
- $('hint').textContent=h+' '+lensName(s.f)+' : '+(s.f<20?'champ large, perspective accentuée de près.':s.f>30?'champ serré, sujet isolé.':'le regard naturel du X100VI.');
- /* profondeur de champ */
+ $('hint').textContent=h+' '+lensName(s.f,s.tc)+'.';
  $('dN').textContent=dTxt(c.dn);$('dF').textContent=dTxt(c.df);$('dT').textContent=isFinite(c.df)?dTxt(c.df-c.dn):'∞';$('dH').textContent=dTxt(c.Hf);
- drawDof(c);
+ drawDof(c);drawGrid();
+ $('bGrid').innerHTML=svg('grid3');$('bGrid').classList.toggle('on',grid>0);
+ $('bHist').innerHTML=svg('hist');$('bHist').classList.toggle('on',showHist);$('hist').style.display=showHist?'block':'none';
+ $('bCmp').innerHTML=svg('cmp');$('bCmp').classList.toggle('on',!!CMP);
+ if(showHist)histo(all,c);
+ if(CMP)drawCmp();
  $('save').innerHTML=svg(isSimFav()?'favOn':'fav','#C7A49C');
- const rk=[c.ai,c.ti,c.ii,c.tHi,c.tLo].join();if(rk!==lastRing){lastRing=rk;requestAnimationFrame(()=>centerRings())}
+ const rk=[c.ai,c.ti,c.ii,c.tHi,c.tLo,c.isoLo].join();if(rk!==lastRing){lastRing=rk;requestAnimationFrame(()=>centerRings())}
  anim();
 }
 function drawDof(c){
  const w=dsv.clientWidth||300,h=64,s=st;
- const marks=[[.7,'Herbe'],[s.sd,'Sujet'],[4.5,'Lanterne'],[10,'Arbres'],[28,'Temple'],[DMAX,'∞']];
+ const names={garden:[[.7,'Herbe'],[4.5,'Lanterne'],[10,'Arbres'],[28,'Temple']],snow:[[.8,'Neige'],[7,'Pins'],[14,'Torii']],night:[[4.5,'Lanternes'],[12,'Enseignes'],[40,'Immeubles']],falls:[[.8,'Fougères'],[4,'Rochers'],[8,'Cascade'],[30,'Forêt']],inside:[[.9,'Table'],[3,'Lampe'],[5,'Mur']],back:[[.9,'Dune'],[300,'Mer']]}[s.scene];
+ const marks=[...names,...(s.subj!=='none'?[[s.sd,'Sujet']]:[]),[DMAX,'∞']];
  const x1=dx(c.dn,w),x2=isFinite(c.df)?dx(c.df,w):w-12,xf=dx(s.fd,w),xh=dx(c.Hf,w);
  const ticks=[.5,1,2,5,10,20].map(d=>`<line x1="${dx(d,w)}" x2="${dx(d,w)}" y1="50" y2="54" stroke="#55595a"/><text x="${dx(d,w)}" y="63" fill="#7f7b73" font-size="9" text-anchor="middle">${d<1?d*100+' cm':d+' m'}</text>`).join('');
  dsv.setAttribute('viewBox',`0 0 ${w} ${h}`);
- dsv.innerHTML=`<rect x="${x1}" y="6" width="${Math.max(2,x2-x1)}" height="38" rx="6" fill="#B4C1AF" opacity=".42"/>
- <line x1="12" x2="${w-8}" y1="50" y2="50" stroke="#3c403f"/>${ticks}
- <rect x="4" y="18" width="12" height="14" rx="3" fill="#cfcac0"/>
- ${marks.map(([d,n])=>{const x=dx(d,w),sharp=d>=c.dn-1e-6&&d<=c.df;return `<circle cx="${x}" cy="25" r="${n==='Sujet'?6:4}" fill="${sharp?'#B4C1AF':'#6d6a63'}"/><text x="${Math.min(w-14,Math.max(20,x))}" y="${n==='Sujet'?14:42}" fill="${sharp?'#dfe6dc':'#8f8a81'}" font-size="9.5" text-anchor="middle">${n}</text>`}).join('')}
- <line x1="${xf}" x2="${xf}" y1="4" y2="48" stroke="#C7A49C" stroke-width="2"/>
- ${c.Hf<DMAX?`<line x1="${xh}" x2="${xh}" y1="44" y2="50" stroke="#A5B6C7" stroke-width="2"/>`:''}`;
+ dsv.innerHTML=`<rect x="${x1}" y="6" width="${Math.max(2,x2-x1)}" height="38" rx="6" fill="#B4C1AF" opacity=".42"/><line x1="12" x2="${w-8}" y1="50" y2="50" stroke="#3c403f"/>${ticks}<rect x="4" y="18" width="12" height="14" rx="3" fill="#cfcac0"/>
+ ${marks.map(([d,n])=>{const x=dx(d,w),sh=d>=c.dn-1e-6&&d<=c.df,sj=n==='Sujet';return `<circle cx="${x}" cy="25" r="${sj?6:4}" fill="${sh?'#B4C1AF':'#6d6a63'}"/><text x="${Math.min(w-14,Math.max(22,x))}" y="${sj?14:42}" fill="${sh?'#dfe6dc':'#8f8a81'}" font-size="9.5" text-anchor="middle">${n}</text>`}).join('')}
+ <line x1="${xf}" x2="${xf}" y1="4" y2="48" stroke="#C7A49C" stroke-width="2"/>${c.Hf<DMAX?`<line x1="${xh}" x2="${xh}" y1="44" y2="50" stroke="#A5B6C7" stroke-width="2"/>`:''}`;
 }
-/* vidéo : le sujet qui bouge, image par image à la cadence choisie (ralenti pour 120/240 images/s) */
+/* grille de composition */
+function drawGrid(){const g=$('gridsvg');g.style.display=grid?'block':'none';if(!grid)return;const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity=".6" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+ g.innerHTML=grid===1?L(100,0,100,200)+L(200,0,200,200)+L(0,66.7,300,66.7)+L(0,133.3,300,133.3):L(150,0,150,200)+L(0,100,300,100)+L(0,0,300,200)+L(300,0,0,200)}
+$('bGrid').onclick=()=>{grid=(grid+1)%3;upd();toast(['Grille masquée','Règle des tiers','Centre et diagonales'][grid])};
+/* histogramme (approximation à partir des couches) */
+$('bHist').onclick=()=>{showHist=!showHist;upd()};
+function histo(all,c){const n=SM_W*SM_H,R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n);
+ all.forEach(l=>{const d=l.sm;if(!d)return;const b=l.b||1;for(let i=0;i<n;i++){const a=d[i*4+3]/255;if(!a)continue;R[i]=R[i]*(1-a)+d[i*4]*b*a;G[i]=G[i]*(1-a)+d[i*4+1]*b*a;B[i]=B[i]*(1-a)+d[i*4+2]*b*a}});
+ const m=c.L.m,mu=m&&m[2]==='multiply'?[parseInt(m[0].slice(1,3),16),parseInt(m[0].slice(3,5),16),parseInt(m[0].slice(5,7),16)].map(v=>v/255*m[1]+(1-m[1])):[1,1,1];
+ const bins=new Array(64).fill(0);let lo=0,hi=0;
+ for(let i=0;i<n;i++){const y=.2126*R[i]*mu[0]+.7152*G[i]*mu[1]+.0722*B[i]*mu[2];if(y>=254)hi++;if(y<=2)lo++;bins[Math.min(63,Math.max(0,Math.floor(y/4)))]++}
+ const cv=$('hist'),g=cv.getContext('2d');g.clearRect(0,0,128,48);const mx=Math.max(...bins.slice(1,63),1);
+ g.fillStyle='#B4C1AF';bins.forEach((v,i)=>{const h=Math.min(44,v/mx*44);g.fillRect(i*2,46-h,2,h)});
+ g.fillStyle='#C7A49C';if(hi>n*.02)g.fillRect(124,2,4,44);if(lo>n*.02)g.fillRect(0,2,4,44)}
+/* comparateur A / B */
+let CMP=null,splitX=.5;
+function snapNow(){const src=$('render'),cl=src.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+ const a=src.querySelectorAll('canvas'),b=cl.querySelectorAll('canvas');b.forEach((k,i)=>k.getContext('2d').drawImage(a[i],0,0));
+ const sn=$('snap');sn.innerHTML='';sn.appendChild(cl);CMP={st:{...st},c:{...cur}}}
+function drawCmp(){const sn=$('snap'),sp=$('split');sn.style.display='block';sp.style.display='block';sn.style.clipPath=`inset(0 ${(100-splitX*100).toFixed(1)}% 0 0)`;sp.style.left=`calc(${(splitX*100).toFixed(1)}% - 1px)`;
+ const A=CMP.c,B=cur,a=CMP.st,b=st,fA=FILMS.find(x=>x.id===a.film).n,fB=FILMS.find(x=>x.id===b.film).n;
+ const it=(x,y,txt)=>x!==y?`<em>${txt}</em>`:txt;
+ const row=(L,c,s,o,os)=>`<div class="cr"><b>${L}</b><span>${it(c.N,o.N,'f/'+c.N)} · ${it(sTxt(c.t),sTxt(o.t),sTxt(c.t))} · ${it(c.iso,o.iso,'ISO '+c.iso)} · ${it(s.f+'|'+s.tc,os.f+'|'+os.tc,lensName(s.f,s.tc))} · ${it(s.film,os.film,FILMS.find(x=>x.id===s.film).n)}${s.nd!==os.nd||s.nd?' · '+it(s.nd,os.nd,s.nd?'ND':'sans ND'):''}${s.fd!==os.fd?' · '+it(1,0,'MAP '+dTxt(s.fd)):''}</span></div>`;
+ $('cmpbar').classList.add('on');$('cmpbar').innerHTML=row('A',A,a,B,b)+row('B',B,b,A,a)+`<div class="mini"><button id="cmpNew">Nouvelle référence A</button><button id="cmpBack">Revenir à A</button><button id="cmpOff">Fermer</button></div>`;
+ $('cmpNew').onclick=()=>{snapNow();upd()};$('cmpBack').onclick=()=>{st={...CMP.st};upd()};$('cmpOff').onclick=()=>{CMP=null;$('snap').style.display='none';$('split').style.display='none';$('cmpbar').classList.remove('on');upd()}}
+$('bCmp').onclick=()=>{if(CMP){$('cmpOff').click();return}snapNow();upd();toast('A figé : change un réglage, puis fais glisser sur l\'image')};
+const view=$('view');let sdrag=false;
+view.addEventListener('pointerdown',e=>{if(!CMP||e.target.closest('button'))return;sdrag=true;view.setPointerCapture(e.pointerId);mvSplit(e)});
+view.addEventListener('pointermove',e=>{if(sdrag)mvSplit(e)});view.addEventListener('pointerup',()=>sdrag=false);
+function mvSplit(e){const r=view.getBoundingClientRect();splitX=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));drawCmp()}
+/* vidéo : le sujet bouge image par image (ralenti pour 120/240 images/s) */
 let raf=0,lastF=0,phase=0;
 function anim(){
- const moving=st.kind==='video'&&st.mv>0&&$('sim').classList.contains('on');
- if(!moving){cancelAnimationFrame(raf);raf=0;if(animX!==.52){animX=.52}return}
+ const moving=st.kind==='video'&&st.mv>0&&st.subj!=='none'&&$('sim').classList.contains('on');
+ if(!moving){cancelAnimationFrame(raf);raf=0;animX=.52;return}
  if(raf)return;
  const tick=ts=>{raf=requestAnimationFrame(tick);
-  const play=st.fps>=120?30:Math.min(st.fps,60),dt=1000/play;
-  if(ts-lastF<dt)return;lastF=ts;
-  const slow=st.fps>=120?st.fps/30:1;
-  const span=1/(st.sd*23.5/18.4); /* largeur de cadre en fraction par mètre */
-  phase+=st.mv*span*(1/play)/slow*.9;
-  animX=.5+.32*Math.sin(phase*2);
-  const c=compute(),smear=st.mv*Math.abs(Math.cos(phase*2))*c.t/(st.sd*23.5/18.4)*W;
-  drawPerson(st.sd,animX,Math.min(smear,W*.6));
-  if(st.zoom)scene.style.transformOrigin=`${animX*100}% ${Math.min(95,(HZ+KG/st.sd-200*2/st.sd)/H*100)}%`;
+  const play=st.fps>=120?30:Math.min(st.fps,60),dt=1000/play;if(ts-lastF<dt)return;lastF=ts;
+  const slow=st.fps>=120?st.fps/30:1;phase+=st.mv*(px(st.sd)/W)*(1/play)/slow*.9;animX=.5+.32*Math.sin(phase*2);
+  const c=compute(),sm=st.mv*Math.abs(Math.cos(phase*2))*c.t*px(st.sd);drawSubject(SUBJ.g,st.subj,st.sd,animX,Math.min(sm,W*.6));
  };raf=requestAnimationFrame(tick);
+}
+/* réglages rapides */
+const QUICK=[
+ ['Portrait flou',{scene:'garden',subj:'person',f:32.9,sd:1.5,fd:1.5,ai:0,mode:'A',isoAuto:true,film:'astia',mv:0}],
+ ['Paysage net',{scene:'garden',subj:'none',f:18.4,ai:12,mode:'A',isoAuto:false,ii:3,film:'velvia',mv:0,hyper:1}],
+ ['Nuit à main levée',{scene:'night',subj:'person',f:23,ai:0,mode:'A',isoAuto:true,hold:'hand',ibis:true,film:'cc',mv:0}],
+ ['Figer le mouvement',{scene:'garden',subj:'person',mv:4,mode:'S',ti:45,isoAuto:true}],
+ ['Filé',{scene:'garden',subj:'person',mv:4,mode:'S',ti:27,isoAuto:true,hold:'tri'}],
+ ['Eau soyeuse',{scene:'falls',subj:'none',mode:'M',ai:18,ti:16,ii:3,isoAuto:false,nd:true,hold:'tri',fd:8}],
+ ['Neige',{scene:'snow',subj:'person',mode:'A',ai:12,ec:4/3,isoAuto:false,ii:3,film:'provia'}],
+ ['Contre-jour',{scene:'back',subj:'person',mode:'A',ai:4,meter:'spot',flash:true,isoAuto:true}],
+ ['Intérieur',{scene:'inside',subj:'person',mode:'A',ai:0,isoAuto:true,film:'cneg'}],
+ ['Ciné 24p',{kind:'video',vfmt:'4K',fps:24,mode:'S',ti:32,isoAuto:true,nd:true,film:'eterna'}]];
+$('quick').innerHTML=`<button class="ask" id="askB">${svg('spark')}Je veux…</button>`+QUICK.map((q,i)=>`<button data-q="${i}">${q[0]}</button>`).join('')+`<button class="i" data-info="quick" aria-label="Explication">i</button>`;
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const p={...QUICK[+b.dataset.q][1]};const hy=p.hyper;delete p.hyper;
+ const sc=p.scene&&p.scene!==st.scene?SCN[p.scene]:null;st={...DEF,...p};if(sc||p.scene){st.lp=SCN[st.scene].lp;st.li=SCN[st.scene].li||0}
+ if(hy){const c=compute();st.fd=+Math.min(30,c.Hf).toFixed(2)}upd();toast(QUICK[+b.dataset.q][0])};
+
+/* ---------- assistant « Je veux… » ---------- */
+const AQ=[['sujet','Sujet',['Portrait','Paysage','Rue de nuit','Nourriture','Animal','Eau']],['net','Netteté',['Fond très flou','Fond un peu flou','Tout net']],['mv','Mouvement',['Figé','Naturel','Flou artistique','Pose longue']],
+ ['amb','Ambiance',['Naturelle','Chaude','Froide','Nostalgique','Cinéma','Douce','Contrastée','Noir et blanc']],['lum','Luminosité',['Lumineuse','Équilibrée','Sombre']],['keep','Garder mes réglages',['Mon ouverture','Ma vitesse','Mon ISO']]];
+let asel={};
+function openAsk(){asel={keep:[]};drawAsk()}
+function drawAsk(res){sheet(`<div class="sh-top"><h2>Je veux…</h2><button data-x aria-label="Fermer">${svg('x')}</button></div>
+ ${AQ.map(([k,t,o])=>`<div class="ag"><h3>${t}</h3><div class="opts">${o.map(x=>`<button data-ak="${k}" data-av="${x}" class="${(k==='keep'?asel.keep.includes(x):asel[k]===x)?'on':''}">${x}</button>`).join('')}</div></div>`).join('')}
+ <button class="lite" id="askGo">Proposer des réglages</button>${res||''}`)}
+document.addEventListener('click',e=>{if(e.target.closest('#askB')){openAsk();return}
+ const b=e.target.closest('[data-ak]');if(b){const k=b.dataset.ak,v=b.dataset.av;if(k==='keep'){const i=asel.keep.indexOf(v);i>=0?asel.keep.splice(i,1):asel.keep.push(v)}else asel[k]=asel[k]===v?undefined:v;const y=$('sheet').scrollTop;drawAsk();$('sheet').scrollTop=y;return}
+ if(e.target.closest('#askGo')){const r=assist();drawAsk(r.html);requestAnimationFrame(()=>{const el=$('askRes');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});return}
+ if(e.target.closest('#askApply')){st={...ASKST};close();go('sim');upd();toast('Réglages appliqués')}});
+let ASKST=null;
+function assist(){
+ const a=asel,old=st,n={...DEF,scene:st.scene,lp:st.lp,li:st.li,subj:st.subj,sd:st.sd,fd:st.fd,f:st.f,mv:st.mv,hold:st.hold,ai:st.ai,ti:st.ti,ii:st.ii},notes=[],keep=a.keep;
+ const S={Portrait:{scene:'garden',subj:'person',f:32.9,sd:1.8},Paysage:{scene:'garden',subj:'none',f:18.4},'Rue de nuit':{scene:'night',subj:'person',f:23,sd:2.5},Nourriture:{scene:'inside',subj:'none',f:23,fd:.9},Animal:{scene:'garden',subj:'dogL',f:23,sd:2},Eau:{scene:'falls',subj:'none',f:23}}[a.sujet];
+ if(S){Object.assign(n,S);n.lp=SCN[n.scene].lp;n.li=SCN[n.scene].li||0;if(n.subj!=='none')n.fd=n.sd}
+ let wantA=null,wantT=null;
+ if(a.net==='Fond très flou'){wantA=0;if(n.subj!=='none'){n.fd=n.sd;if(n.f!==32.9&&a.sujet==='Portrait')n.f=32.9}notes.push('Pour flouter davantage : rapproche-toi du sujet et éloigne-le du fond.')}
+ if(a.net==='Fond un peu flou')wantA=6;
+ if(a.net==='Tout net'){wantA=12;if(a.sujet!=='Portrait')n.f=n.f===32.9?23:n.f}
+ if(a.mv==='Figé'){wantT=SPD.indexOf(1/1000);if(n.subj!=='none'&&!n.mv)n.mv=4}
+ if(a.mv==='Naturel')wantT=SPD.indexOf(1/125);
+ if(a.mv==='Flou artistique'){wantT=SPD.indexOf(1/15);n.hold='tri';if(n.subj!=='none'&&!n.mv)n.mv=1.4;notes.push('Sur trépied, seul ce qui bouge devient flou.')}
+ if(a.mv==='Pose longue'){wantT=SPD.indexOf(1);n.hold='tri';n.nd=true;notes.push('Pose longue : trépied et retardateur 2 s.')}
+ if(keep.includes('Mon ouverture')){if(wantA!=null&&wantA!==old.ai)notes.push('Ouverture gardée à f/'+cur.N+' : la netteté demandée sera moins marquée.');wantA=cur.ai}
+ if(keep.includes('Ma vitesse')){if(wantT!=null&&wantT!==old.ti)notes.push('Vitesse gardée à '+sTxt(cur.t)+' : le mouvement ne sera pas celui demandé.');wantT=cur.ti}
+ if(keep.includes('Mon ISO')){n.isoAuto=false;n.ii=cur.ii}else n.isoAuto=true;
+ if(a.mv==='Pose longue'&&!keep.includes('Mon ISO')){n.isoAuto=false;n.ii=3}
+ if(wantA!=null&&wantT!=null){n.mode='M';n.ai=wantA;n.ti=wantT}else if(wantT!=null){n.mode='S';n.ti=wantT}else{n.mode='A';if(wantA!=null)n.ai=wantA}
+ if(a.net==='Tout net'){const k={...st};st=n;const c=compute();st=k;if(n.subj==='none')n.fd=+Math.min(30,c.Hf).toFixed(2)}
+ const AMB={Naturelle:{film:'provia',wb:'auto',gr:0,cc:0},Chaude:{film:'cneg',wb:'7500',gr:0,cc:0},Froide:{film:'provia',wb:'K',kel:4300,gr:0,cc:0},Nostalgique:{film:'nneg',wb:'auto',gr:1,cc:1},Cinéma:{film:'eterna',wb:'auto',gr:1,cc:0},Douce:{film:'astia',wb:'auto',gr:0,cc:0,dr:'200'},Contrastée:{film:'cc',wb:'auto',gr:0,cc:2},'Noir et blanc':{film:'acros',wb:'auto',gr:1,cc:0}}[a.amb];
+ if(AMB)Object.assign(n,AMB);
+ if(a.amb==='Douce'&&!n.isoAuto&&ISOS[n.ii]<250)n.dr='100';
+ n.ec=n.mode==='M'&&!n.isoAuto?0:{Lumineuse:2/3,Sombre:-2/3}[a.lum]||0;
+ /* trop de lumière : filtre ND */
+ const k={...st};st=n;let c=compute();
+ if(c.meter-n.ec>.6&&!n.nd){n.nd=true;c=compute();notes.push('Filtre ND intégré activé : il y avait trop de lumière.')}
+ if(c.meter-n.ec>.6&&n.f===23&&n.filt==='none'){n.filt=c.meter-n.ec>4?'nd10':'nd6';c=compute();notes.push('Encore trop de lumière : un filtre ND vissé ('+FILT[n.filt].n+') est nécessaire.')}
+ st=k;ASKST=n;
+ const w=c.warns.filter(x=>!/^Sur|^Sous/.test(x));
+ if(c.meter-n.ec<-.6)notes.push('Pas assez de lumière ('+evTxt(c.meter-n.ec)+' IL) : ouvre plus, ralentis ou monte l\'ISO.');
+ if(c.iso>=3200)notes.push('ISO '+c.iso+' : un peu de bruit, c\'est le compromis pour garder ces réglages.');
+ if(c.shake)notes.push('Vitesse trop lente pour la main : trépied, ou appuie-toi contre un mur.');
+ const F=FILMS.find(x=>x.id===n.film).n;
+ const easy=n.mode==='M'?'Plus simple : mode A à f/'+c.N+' avec ISO Auto, en acceptant la vitesse choisie par l\'appareil.':n.mode==='S'?'Plus simple : garde le mode S, l\'appareil s\'occupe du reste.':'';
+ return {html:`<div class="res" id="askRes"><div class="kv2"><span>Mode</span><b>${n.mode}${n.isoAuto?' · ISO Auto':''}</b><span>Ouverture</span><b>f/${c.N}</b><span>Vitesse</span><b>${sTxt(c.t)}</b><span>ISO</span><b>${c.iso}</b><span>Optique</span><b>${lensName(n.f,n.tc)}</b><span>Mise au point</span><b>${dTxt(n.fd)}</b><span>Film</span><b>${F}</b>${n.nd?'<span>Filtre ND</span><b>Activé</b>':''}${n.filt!=='none'?'<span>Filtre vissé</span><b>'+FILT[n.filt].n+'</b>':''}${n.ec?'<span>Correction</span><b>'+evTxt(n.ec)+' IL</b>':''}</div></div>
+ ${notes.length||w.length?`<div class="att">${[...notes,...w.map(x=>'Attention : '+x.toLowerCase())].map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+ ${easy?`<div class="res"><p>${easy}</p></div>`:''}<button class="lite" id="askApply">Appliquer dans le simulateur</button>`};
 }
 
 /* ---------- reproduire sur l'appareil ---------- */
 const simKey=c=>JSON.stringify(c);
 const isSimFav=()=>D.favs.some(x=>x.type==='sim'&&simKey(normCfg(x.cfg))===simKey(st));
-function normCfg(c){if(!c)return {...DEF};if(c.v===2)return {...DEF,...c};
- return {...DEF,mode:c.m==='r'?'M':'A',ai:c.a??0,ti:c.si!=null?near3(SPD,1/[4000,3200,2500,2000,1600,1250,1000,800,640,500,400,320,250,200,160,125,100,80,60,50,40,30,25,20,15,13,10,8][c.si]):45,f:c.f??23,fd:c.fd??2,sd:2}}
+function normCfg(c){if(!c)return {...DEF};if(c.v===3||c.v===2){const o={...DEF};Object.keys(DEF).forEach(k=>{if(k in c)o[k]=c[k]});o.v=3;return o}
+ return {...DEF,mode:c.m==='r'?'M':'A',ai:c.a??0,f:c.f??23,fd:c.fd??2}}
 function simSteps(){
- const c=cur,s=st,F=FILMS.find(x=>x.id===s.film),vid=c.vid,out=[];
- if(vid)out.push(['vid','Vidéo','Passer en mode vidéo · <em>'+c.fmt.n+' · '+s.fps+'p</em>'+(s.fps>=120?' (haute vitesse)':'')]);
- out.push(['ring','Bague d\'ouverture',s.mode==='S'?'Sur <em>A</em> (≈ f/'+c.N+')':'Sur <em>f/'+c.N+'</em>']);
- out.push(['dial','Molette de vitesse',s.mode==='A'?'Sur <em>A</em> (≈ '+sTxt(c.t)+')':'Sur <em>'+sTxt(c.t)+'</em>'+(SPD.indexOf(c.t)>SPD.indexOf(1/4000)?' · obturateur électronique':'')]);
- out.push(['iso','Molette ISO',s.isoAuto?'Sur <em>A</em> (ISO Auto)':'Soulever et tourner sur <em>'+c.iso+'</em>']);
- if(!(s.mode==='M'&&!s.isoAuto)&&Math.abs(s.ec)>.05)out.push(['ev','Molette de correction','Sur <em>'+evTxt(s.ec)+'</em>']);
- if(s.nd)out.push(['nd','Filtre ND','<em>Activé</em>']);
- out.push(['eye','Mise au point',Math.abs(s.fd-s.sd)<.05?'Sur le sujet, à <em>'+dTxt(s.fd)+'</em>':'À <em>'+dTxt(s.fd)+'</em> (manuelle)']);
- out.push(['lens','Optique',s.f<20?'Visser le WCL-X100 · réglage Convertisseur : <em>WIDE</em>':s.f>30?'Visser le TCL-X100 · réglage Convertisseur : <em>TELE</em>':'Sans convertisseur · réglage Convertisseur : <em>OFF</em>']);
- out.push(['film','Simulation de film','Menu Q › <em>'+F.n+'</em>']);
- out.push(['sun','Balance des blancs',s.wb==='auto'?'<em>Auto</em>':s.wb==='K'?'Température : <em>'+s.kel+' K</em>':'<em>'+({5500:'Lumière du jour',7500:'Ombre',3000:'Incandescent'}[s.wb])+'</em>']);
- if(s.gr)out.push(['drive','Effet grain','<em>'+(s.gr===1?'Faible':'Fort')+' · '+(s.grs==='l'?'Grand':'Petit')+'</em>']);
- if(s.hold==='tri')out.push(['timer','Trépied','Retardateur <em>2 s</em> pour éviter le bougé']);
- return out;
+ const c=cur,s=st,F=FILMS.find(x=>x.id===s.film),vid=c.vid,o=[],logOn=vid&&s.logp!=='std';
+ if(vid)o.push(['vid','Vidéo','Passer en mode vidéo · <em>'+c.fmt.n+' · '+s.fps+'p</em>']);
+ o.push(['ring','Bague d\'ouverture',s.mode==='S'?'Sur <em>A</em> (≈ f/'+c.N+')':'Sur <em>f/'+c.N+'</em>']);
+ o.push(['dial','Molette de vitesse',(s.mode==='A'?'Sur <em>A</em> (≈ '+sTxt(c.t)+')':'Sur <em>'+sTxt(c.t)+'</em>')+(SPD.indexOf(c.t)>SPD.indexOf(1/4000)?' · obturateur électronique':'')]);
+ o.push(['iso','Molette ISO',s.isoAuto?'Sur <em>A</em> (ISO Auto)':'Soulever et tourner sur <em>'+c.iso+'</em>']);
+ if(!(s.mode==='M'&&!s.isoAuto)&&Math.abs(s.ec)>.05)o.push(['ev','Molette de correction','Sur <em>'+evTxt(s.ec)+'</em>']);
+ if(s.meter==='spot')o.push(['eye','Mesure','<em>Spot</em>, sur le sujet']);
+ if(s.dr!=='100'&&!vid)o.push(['sun','Plage dynamique','<em>'+(s.dr==='auto'?'Auto':s.dr+' %')+'</em>']);
+ if(s.nd)o.push(['nd','Filtre ND intégré','<em>Activé</em>']);
+ if(s.filt!=='none'&&nativeOnly())o.push(['nd','Filtre vissé','<em>'+FILT[s.filt].n+'</em> sur la bague AR-X100']);
+ if(s.flash&&c.flashOk)o.push(['sun','Flash','Sortir le flash · <em>TTL</em>']);
+ o.push(['eye','Mise au point',s.subj!=='none'&&Math.abs(s.fd-s.sd)<.05?'Sur le sujet, à <em>'+dTxt(s.fd)+'</em>':'À <em>'+dTxt(s.fd)+'</em> (manuelle)']);
+ o.push(['lens','Optique',s.f<20?'Visser le <em>WCL-X100 II</em> : il est reconnu automatiquement':s.f>30?'Visser le <em>TCL-X100 II</em> : il est reconnu automatiquement':'<em>Objectif seul</em>'+(s.tc>1?' · téléconvertisseur numérique <em>'+eqF(23,s.tc)+' mm</em>':'')]);
+ if(logOn)o.push(['film','Profil','<em>'+(s.logp==='flog'?'F-Log':'F-Log2')+'</em>']);else o.push(['film','Simulation de film','Menu Q › <em>'+F.n+'</em>']);
+ o.push(['sun','Balance des blancs',s.wb==='auto'?'<em>Auto</em>':s.wb==='K'?'Température : <em>'+s.kel+' K</em>':'<em>'+({5500:'Lumière du jour',7500:'Ombre',3000:'Incandescent'}[s.wb])+'</em>']);
+ if(s.cc)o.push(['film','Color Chrome','<em>'+(s.cc===1?'Faible':'Fort')+'</em>']);
+ if(s.gr)o.push(['drive','Effet grain','<em>'+(s.gr===1?'Faible':'Fort')+' · '+(s.grs==='l'?'Grand':'Petit')+'</em>']);
+ if(s.hold==='tri')o.push(['timer','Trépied','Retardateur <em>2 s</em> pour éviter le bougé']);
+ return o;
 }
-$('go').onclick=()=>sheet(`<div class="sh-top"><h2>Sur ton X100VI</h2><button data-x>${svg('x')}</button></div>
- <div class="sub">${cur.vid?'Vidéo':'Photo'} · mode ${{A:'A (priorité à l\'ouverture)',S:'S (priorité à la vitesse)',M:'M (manuel)'}[st.mode]}</div>${stepsHTML(simSteps())}`);
+$('go').onclick=()=>sheet(`<div class="sh-top"><h2>Sur ton X100VI</h2><button data-x>${svg('x')}</button></div><div class="sub">${cur.vid?'Vidéo':'Photo'} · mode ${{A:'A (priorité à l\'ouverture)',S:'S (priorité à la vitesse)',M:'M (manuel)'}[st.mode]}</div>${stepsHTML(simSteps())}`);
 $('save').onclick=()=>{
  if(isSimFav()){D.favs=D.favs.filter(x=>!(x.type==='sim'&&simKey(normCfg(x.cfg))===simKey(st)));toast('Retiré des favoris')}
- else{D.favs.unshift({type:'sim',cfg:{...st},sum:{N:cur.N,t:cur.t,iso:cur.iso},t:Date.now()});toast('Ajouté aux favoris')}
+ else{D.favs.unshift({type:'sim',cfg:{...st},sum:{N:cur.N,t:cur.t,iso:cur.iso,sc:SCN[st.scene].n},t:Date.now()});toast('Ajouté aux favoris')}
  save();upd();
 };
 const stepsHTML=S=>S.map(([k,b,s])=>`<div class="stp"><div class="ico">${svg(k,'#292C2B')}</div><div><b>${b}</b><span>${s}</span></div></div>`).join('');
@@ -668,11 +918,28 @@ function openFiche(F,kind){
   <button data-fav="${kind}:${F.id}" aria-label="Favori">${svg(fav?'favOn':'fav','#C7A49C')}</button><button data-x aria-label="Fermer">${svg('x')}</button></div>
   ${stepsHTML(steps)}
   <div class="att">${F.att.map(a=>`<p>${esc(a)}</p>`).join('')}</div>
-  ${F.sim?`<button class="lite" data-try="${F.id}">Essayer dans le simulateur</button>`:''}`);
+  ${SIMX[F.id]?`<button class="lite" data-try="${F.id}">Essayer dans le simulateur</button>`:''}`);
 }
 const tile=(F,kind)=>`<button class="tile" data-open="${kind}:${F.id}">${svg(F.ic,'#292C2B')}<b>${esc(F.nom)}</b></button>`;
 $('phoT').innerHTML=PHO.map(F=>tile(F,'pho')).join('');
+const GEAR=[['lens','WCL-X100 II','Grand-angle 28 mm. Il se visse à la place de la bague avant et l\'appareil le reconnaît automatiquement.'],['lens','TCL-X100 II','Portrait 50 mm. Même montage, reconnu automatiquement. Mise au point à partir d\'environ 14 cm.'],
+ ['water','Kit de résistance aux intempéries','La bague AR-X100 et le filtre PRF-49 : avec les deux montés, ton X100VI résiste aux intempéries (Fujifilm). Garde-les sous la pluie et la neige.'],['sun','Pare-soleil','Il coupe la lumière parasite sur le côté : moins de voile et de reflets en contre-jour.']];
+$('gear').innerHTML=GEAR.map(([i,t,d])=>`<div class="fav gearc" style="align-items:flex-start"><div class="ico">${svg(i,'#292C2B')}</div><div><b>${t}</b><small>${d}</small></div></div>`).join('');
+const FC=[['cpl','Polarisant (CPL)','Ciel plus bleu, moins de reflets sur l\'eau, les vitres et les feuilles mouillées. Idéal pour les temples, la neige au soleil, les lacs. Il retire environ 1,5 IL.'],
+ ['nd6','ND 6 IL','Poses de 1 à 2 s en plein jour pour l\'eau soyeuse, ou filmer à f/2 au soleil. S\'ajoute au ND intégré de 4 IL.'],['nd10','ND 10 IL','Poses très longues de jour : nuages qui filent, foule qui disparaît. Trépied obligatoire.'],
+ ['mist','Black Mist 1/8','Halo doux autour des lumières, contrastes adoucis : rendu cinéma et nostalgique, très apprécié avec les simulations de film.']];
+$('filtc').innerHTML=FC.map(([k,t,d])=>`<div class="card"><b>${t}</b><div style="font-size:14px;color:var(--mu);margin:4px 0 10px">${d}</div><button class="lite" data-tryf="${k}">Essayer dans le simulateur</button></div>`).join('');
+$('filtc').onclick=e=>{const b=e.target.closest('[data-tryf]');if(!b)return;const k=b.dataset.tryf;const base=k==='cpl'?{scene:'snow',subj:'none',f:23,ai:9}:k==='mist'?{scene:'night',subj:'person',ai:0,isoAuto:true}:{scene:'falls',subj:'none',mode:'M',ai:15,ti:10,ii:3,isoAuto:false,hold:'tri',fd:8,nd:k==='nd6'};
+ st={...DEF,...base,filt:k,f:23};st.lp=SCN[st.scene].lp;st.li=SCN[st.scene].li||0;if(k!=='cpl'&&k!=='mist'){st.lp='sun'}go('sim');upd()};
 $('vidT').innerHTML=VID.map(F=>tile(F,'vid')).join('');
+const SIMX={portrait:{scene:'garden',subj:'person',ai:1,sd:1.6,f:32.9},selfie:{scene:'garden',subj:'person',ai:6,sd:2.5,hold:'tri'},paysage:{scene:'garden',subj:'none',ai:12,f:18.4,hyper:1},
+ neige:{scene:'snow',subj:'none',ai:12,f:18.4,ec:2/3,isoAuto:false,ii:3},sunset:{scene:'back',subj:'none',ai:9,ec:-2/3,wb:'5500'},nuit:{scene:'night',subj:'person',ai:0,sd:4,isoAuto:true},
+ rue:{scene:'night',subj:'person',mode:'S',ti:39,isoAuto:true,sd:3,fd:3},archi:{scene:'garden',subj:'none',ai:12,f:18.4,fd:10},food:{scene:'inside',subj:'none',ai:3,fd:.9,isoAuto:true},
+ animal:{scene:'garden',subj:'dogL',mv:4,mode:'S',ti:42,isoAuto:true,sd:2},mouv:{scene:'garden',subj:'person',mv:4,mode:'S',ti:45,isoAuto:true,sd:3},
+ eau:{scene:'falls',subj:'none',mode:'M',ai:18,ti:16,ii:3,isoAuto:false,nd:true,hold:'tri',fd:8},contre:{scene:'back',subj:'person',ai:4,meter:'spot',isoAuto:true},
+ temple:{scene:'garden',subj:'none',ai:9,f:18.4,isoAuto:true,film:'cc',fd:10},illum:{scene:'night',subj:'person',ai:0,ec:-1/3,isoAuto:true,film:'cneg'},
+ flocons:{scene:'snow',subj:'person',mode:'S',ti:42,ec:2/3,isoAuto:true},interieur:{scene:'inside',subj:'person',ai:0,isoAuto:true}};
+function trySim(id){const p={...SIMX[id]};const hy=p.hyper;delete p.hyper;st={...DEF,...p};st.lp=SCN[st.scene].lp;st.li=SCN[st.scene].li||0;if(p.sd&&p.fd==null)st.fd=p.sd;if(hy){const c=compute();st.fd=+Math.min(30,c.Hf).toFixed(2)}close();go('sim');upd()}
 const find=(kind,id)=>(kind==='pho'?PHO:VID).find(F=>F.id===id);
 
 /* règle des 180° : vitesse ≈ 1 / (2 × images par seconde) */
@@ -683,6 +950,18 @@ $('fps').onclick=e=>{const b=e.target.closest('button');if(b){fpsI=+b.dataset.fp
 
 /* ---------- explications (bouton i) ---------- */
 const INFO={
+meter:['Mesure de la lumière','Comment l\'appareil décide si l\'image est bien exposée. Multi : il regarde toute l\'image et fait une moyenne intelligente. Spot : il ne regarde qu\'un petit point, ton sujet. En contre-jour, Multi rend souvent le sujet trop sombre ; Spot sur le visage l\'expose bien, mais le ciel devient blanc.','Dans la neige, Multi rend tout trop gris : corrige de +1 à +2. Sur ton X100VI, le menu propose aussi Moyenne et Pondérée centrale.'],
+dr:['Plage dynamique (DR)','Protège les zones très claires (ciel, neige, fenêtre) pour qu\'elles ne deviennent pas blanches. 200 % garde environ 1 IL de plus dans les hautes lumières, 400 % environ 2 IL.','Elle demande un ISO minimum : DR200 à partir de ISO 250, DR400 à partir de ISO 500. Auto choisit 100 ou 200 % selon la scène.'],
+flash:['Flash intégré','Une petite lumière pour éclairer un sujet proche : déboucher un visage en contre-jour ou dans une pièce sombre. Sa portée dépend de l\'ouverture et de l\'ISO : elle est indiquée sous l\'interrupteur.','Nombre guide environ 4,4 à ISO 100 (Fujifilm). Il ne fonctionne pas avec l\'obturateur électronique. L\'objectif à obturateur central permet de l\'utiliser même à vitesse rapide en plein jour.'],
+logp:['Profil vidéo (Log)','F-Log et F-Log2 enregistrent une image volontairement grise et peu contrastée, qui garde plus de détails dans les ombres et les lumières. Il faut ensuite la corriger (étalonner) sur ordinateur. La simulation de film ne s\'applique pas en Log.','F-Log2 garde encore plus de plage dynamique (plus de 13 IL selon Fujifilm). Si tu ne retouches pas tes vidéos, reste en Standard avec une simulation de film.'],
+lut:['Aperçu converti','Montre l\'image Log telle qu\'elle sera après correction (avec une LUT), au lieu de l\'image grise enregistrée.','Sur ton X100VI, un réglage d\'affichage permet de voir l\'image corrigée pendant que tu filmes.'],
+tc:['Téléconvertisseur numérique','L\'appareil recadre le centre de l\'image pour simuler un 50 mm ou un 70 mm. Ce n\'est pas un zoom optique : c\'est un recadrage, donc moins de pixels, et la perspective ne change pas.','Le TCL-X100 II, lui, est un vrai convertisseur optique. Dans le simulateur, ce réglage est proposé avec l\'objectif seul.'],
+same:['Garder la taille du sujet','Quand tu changes d\'optique, l\'app recule ou avance la personne pour qu\'elle garde la même taille dans le cadre. Tu vois alors ce qui change vraiment : le fond paraît plus grand et plus proche au 50 mm, plus petit et plus lointain au 28 mm.','C\'est la différence entre changer d\'optique (cadre) et changer de place (perspective).'],
+filt:['Filtre vissé','Des filtres de 49 mm qui se vissent sur la bague AR-X100, à la place d\'un convertisseur. Polarisant : ciel plus bleu, moins de reflets sur l\'eau et les vitres (environ −1,5 IL). ND 6 et 10 IL : poses longues en plein jour, au-delà du ND intégré. Black Mist : halo doux autour des lumières.','Ce sont des achats possibles, pas du matériel que tu as. Le rendu du polarisant et du Black Mist est une approximation.'],
+scene:['Scène','Choisis le décor pour t\'entraîner : jardin japonais, neige, rue de nuit, cascade, intérieur, contre-jour. Chaque scène a sa lumière et ses pièges.','Neige : l\'appareil la rend grise. Rue de nuit : il éclaircit trop. Contre-jour : le sujet devient sombre. Cascade : l\'eau devient soyeuse si la vitesse est lente.'],
+subj:['Sujet','Une personne, un petit chien, un grand chien ou aucun sujet. La taille du sujet change le cadrage et la zone nette nécessaire.','Pour un animal, mets la mise au point sur les yeux et une vitesse rapide : il bouge vite.'],
+cc:['Color Chrome','Donne plus de profondeur aux couleurs très saturées (rouges, jaunes, verts vifs) pour qu\'elles ne deviennent pas plates.','Sur ton X100VI : Faible ou Fort. Il existe aussi Color Chrome FX Bleu pour les ciels, non simulé ici. Rendu : approximation.'],
+quick:['Réglages rapides','Un appui règle tout le simulateur pour une situation courante. Ensuite, tu peux modifier chaque réglage. « Je veux… » fait l\'inverse : tu choisis le résultat et l\'app propose les réglages.','Les icônes sur l\'image : comparer avant/après, histogramme, grille de composition, loupe.'],
 kind:['Photo ou vidéo','Choisis si tu prépares une photo ou une vidéo. En vidéo, la vitesse ne peut pas être plus lente que la cadence d\'images, et de nouveaux réglages apparaissent : format et images par seconde.','Sur ton X100VI : le passage en vidéo se fait par le bouton DRIVE.'],
 vfmt:['Format vidéo','La taille de l\'image filmée. 6.2K donne le plus de détails mais seulement jusqu\'à 30 images par seconde. 4K est le meilleur compromis. Full HD prend moins de place. La haute vitesse sert aux ralentis.','Certains formats recadrent l\'image (×1,23 en 6.2K et en haute vitesse, ×1,14 en 4K à 50 ou 60 images par seconde) : le cadre devient un peu plus serré, comme le montre l\'aperçu.'],
 fps:['Images par seconde','Le nombre d\'images filmées chaque seconde. 24 donne un rendu cinéma, 30 un rendu vidéo classique, 50 ou 60 un mouvement très fluide. 120 et 240 servent aux ralentis : relues à 30 images par seconde, elles ralentissent l\'action 4 ou 8 fois.','Pour un flou de mouvement naturel, la vitesse idéale est environ le double du nombre d\'images (24 → 1/50) : c\'est la règle des 180°.'],
@@ -700,7 +979,7 @@ fd:['Mise au point','La distance où l\'image est parfaitement nette. Devant et 
 hyp:['Hyperfocale','La distance de mise au point qui donne le plus de netteté jusqu\'à l\'infini : tout est net de la moitié de cette distance jusqu\'au fond. Idéal pour les paysages et la photo de rue.','Elle dépend de l\'ouverture et de la focale : à f/8 au 35 mm, elle est d\'environ 3,3 m.'],
 lp:['Lumière','Le type de lumière de la scène. Chacun a sa quantité de lumière (le plein soleil est environ 1 000 fois plus lumineux qu\'une rue la nuit) et sa couleur, en kelvins : chaude et orangée en dessous de 4000 K, bleutée au-dessus de 6500 K.','Ce réglage ne touche pas l\'appareil : il change la scène, pour voir comment tes réglages s\'y adaptent.'],
 li:['Intensité','Rend la scène plus ou moins lumineuse, par demi-IL. +1 IL = deux fois plus de lumière.','Comme un nuage qui passe ou une lampe qu\'on allume.'],
-mv:['Le sujet','Fait bouger la personne : marche (environ 1,4 m/s), course (4 m/s) ou vélo (7 m/s). Pendant la pose, elle se déplace : avec une vitesse lente, elle laisse une traînée floue.','Pour figer une marche, 1/250 suffit souvent ; pour un vélo proche, vise 1/1000.'],
+mv:['Le sujet bouge','Fait bouger le sujet : marche (environ 1,4 m/s), course (4 m/s) ou vélo (7 m/s). Pendant la pose, elle se déplace : avec une vitesse lente, elle laisse une traînée floue.','Pour figer une marche, 1/250 suffit souvent ; pour un vélo proche, vise 1/1000.'],
 hold:['Prise en main','Main levée : tes mains bougent un peu pendant la pose. Si la vitesse est trop lente, toute l\'image devient floue (flou de bougé). Trépied : l\'appareil est immobile, seul ce qui bouge dans la scène devient flou.','Repère simple sans stabilisation : ne pas descendre sous 1/(2 × focale), soit environ 1/60 à 1/100.'],
 ibis:['Stabilisation (IBIS)','Le capteur bouge pour compenser les tremblements de tes mains. Fujifilm annonce jusqu\'à 6 IL ; le simulateur en compte 4 pour rester prudent.','Elle ne fige pas un sujet qui bouge, seulement tes mains. Sur trépied, elle peut être coupée.'],
 fs:['Simulation de film','La « recette » de couleurs de l\'appareil, inspirée des pellicules Fujifilm : PROVIA neutre, Velvia saturée, Classic Chrome douce et documentaire, ACROS noir et blanc, etc.','Elle s\'applique aux JPEG et HEIF (le RAW garde tout). Dans le simulateur, les couleurs sont des approximations : Fujifilm ne publie pas ses formules. Sur ton X100VI : menu Q › Simulation de film.'],
@@ -724,7 +1003,7 @@ sh.onclick=e=>{
   if(i>=0){D.favs.splice(i,1);toast('Retiré des favoris')}else{D.favs.unshift({type:kind,id,t:Date.now()});toast('Ajouté aux favoris')}
   save();fb.innerHTML=svg(i>=0?'fav':'favOn','#C7A49C');return}
  const tb=e.target.closest('[data-try]');
- if(tb){const F=find('pho',tb.dataset.try);st={...DEF,kind:'photo',mode:'A',ai:F.sim.a,fd:F.sim.fd,sd:Math.min(10,Math.max(.5,F.sim.fd)),f:F.sim.f};close();go('sim');upd()}
+ if(tb){trySim(tb.dataset.try)}
 };
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o&&!sh.contains(o)){const [k,id]=o.dataset.open.split(':');openFiche(find(k,id),k)}});
 
@@ -734,7 +1013,7 @@ function drawFav(){
  if(!D.favs.length){L.innerHTML='<div class="empty">'+svg('fav','#C7A49C').replace('<svg','<svg style="width:40px;height:40px"')+'</div>';return}
  L.innerHTML=D.favs.map((x,i)=>{
   let ic,t,s;
-  if(x.type==='sim'){const sm=x.sum||{N:x.cfg.N,t:1/(x.cfg.sp||1000)};ic='cam';t='f/'+sm.N+' · '+sTxt(sm.t)+(sm.iso?' · ISO '+sm.iso:'');s=lensName(x.cfg.f)+' · '+dTxt(x.cfg.fd)+(x.cfg.kind==='video'?' · vidéo':'')}
+  if(x.type==='sim'){const sm=x.sum||{N:x.cfg.N,t:1/(x.cfg.sp||1000)};ic='cam';t='f/'+sm.N+' · '+sTxt(sm.t)+(sm.iso?' · ISO '+sm.iso:'');s=(sm.sc?sm.sc+' · ':'')+lensName(x.cfg.f,x.cfg.tc||1)+(x.cfg.kind==='video'?' · vidéo':'')}
   else{const F=find(x.type,x.id);if(!F)return '';ic=F.ic;t=F.nom;s=x.type==='pho'?'Photo':'Vidéo'}
   return `<div class="fav"><button data-fo="${i}"><div class="ico">${svg(ic,'#292C2B')}</div><div><b>${esc(t)}</b><small>${esc(s)}</small></div></button>
   <button class="del" data-fd="${i}" aria-label="Supprimer">${svg('bin','#6d6a63')}</button></div>`}).join('');
@@ -818,13 +1097,13 @@ gf.addEventListener('submit',async ev=>{
 if(window.supabase)boot();else window.addEventListener('load',boot);
 
 /* ---------- mise à jour de l'app ---------- */
-const VER='6';
+const VER='7';
 async function checkVer(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v!==VER){const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()}}catch(x){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- démarrage ---------- */
 const ro=new ResizeObserver(()=>{if($('sim').classList.contains('on'))upd()});ro.observe(scene);
-window.FS={get st(){return st},get cur(){return cur},get animX(){return animX},sTxt};
+if(location.search.includes('test'))window.FS={get st(){return st},get cur(){return cur},get animX(){return animX},sTxt};
 go('sim');upd();pull();
 document.addEventListener('gesturestart',e=>e.preventDefault());
 }
